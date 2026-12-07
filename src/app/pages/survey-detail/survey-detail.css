@@ -1,0 +1,82 @@
+.back-link {
+  display: inline-block;
+  margin: 1.5rem 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+/* Intro and thank-you card */
+.intro {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.survey-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.intro h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.intro-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Question card */
+.question-card {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  padding: 1.75rem;
+}
+
+.question-progress {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.question-card h2 {
+  font-size: 1.35rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.options .chip {
+  text-align: left;
+  white-space: normal;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.empty-state {
+  margin-top: 2rem;
+}
+
+.empty-state p {
+  margin-bottom: 1rem;
+}

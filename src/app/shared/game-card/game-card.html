@@ -1,0 +1,29 @@
+<article class="card game-card">
+  <!-- "Artwork" made with a CSS gradient and an emoji -->
+  <div class="art" [style.background]="game().gradient">
+    <span class="art-icon" aria-hidden="true">{{ game().icon }}</span>
+    <span class="badge badge-gold coins">🪙 +{{ game().coinsPerPlay }}</span>
+    @if (game().featured) {
+      <span class="badge badge-purple featured">Featured</span>
+    }
+  </div>
+
+  <div class="body">
+    <div class="top">
+      <h3>{{ game().title }}</h3>
+      <span class="rating" title="Rating">★ {{ game().rating }}</span>
+    </div>
+    <span class="category">{{ game().category }}</span>
+    <p class="desc">{{ game().description }}</p>
+
+    <div class="footer">
+      <span class="online">
+        <span class="dot" aria-hidden="true"></span>
+        {{ game().playersOnline | number }} online
+      </span>
+      <button type="button" class="btn btn-primary btn-sm" (click)="play.emit(game())">
+        ▶ Play
+      </button>
+    </div>
+  </div>
+</article>

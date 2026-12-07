@@ -1,0 +1,158 @@
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.small { font-size: 0.8rem; }
+
+/* Player card */
+.player-card {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  box-shadow: var(--glow-purple);
+  margin-bottom: 1rem;
+}
+
+.player-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.joined { margin: 0.75rem 0 1.5rem; }
+
+.level {
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.level-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.wallet {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wallet-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* Stats */
+.stat {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.block { margin-top: 2.5rem; }
+
+/* Achievements */
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  opacity: 0.55;
+}
+
+.achievement.done {
+  opacity: 1;
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.achievement div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ach-icon { font-size: 1.75rem; }
+
+.check {
+  font-weight: 800;
+  color: var(--neon-green);
+}
+
+/* Coin history */
+.history { overflow: hidden; }
+
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tx:last-child { border-bottom: 0; }
+
+.tx-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.earn-bg { background: rgba(74, 222, 128, 0.15); color: var(--neon-green); }
+.spend-bg { background: rgba(248, 113, 113, 0.15); color: var(--neon-red); }
+
+.tx-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-amount {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.earn { color: var(--neon-green); }
+.spend { color: var(--neon-red); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,108 @@
+<div class="container fade-up">
+  <div class="page-header">
+    <h1>My <span class="text-gradient">profile</span></h1>
+    <p>Track your progress, coins and achievements.</p>
+  </div>
+
+  <div class="layout">
+    <!-- Left column: player card -->
+    <aside class="card player-card">
+      <div class="avatar" aria-hidden="true">{{ player().avatar }}</div>
+      <h2>{{ player().username }}</h2>
+      <span class="badge badge-gold">{{ tier().icon }} {{ tier().name }} tier</span>
+      <p class="text-muted joined">Member since {{ player().joinedAt | date:'MMM yyyy' }}</p>
+
+      <div class="level">
+        <div class="level-row">
+          <strong>Level {{ level() }}</strong>
+          <span class="text-muted">{{ xpIntoLevel() | number }} / {{ xpPerLevel | number }} XP</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" [style.width.%]="levelProgress()"></div>
+        </div>
+        <span class="text-muted small">{{ xpPerLevel - xpIntoLevel() | number }} XP to level {{ level() + 1 }}</span>
+      </div>
+
+      <div class="wallet">
+        <span class="text-muted">Coin balance</span>
+        <span class="wallet-value">🪙 {{ player().coins | number }}</span>
+        <a routerLink="/rewards" class="btn btn-primary btn-sm">Spend coins</a>
+      </div>
+    </aside>
+
+    <!-- Right column -->
+    <div class="main">
+      <!-- Stats -->
+      <div class="grid grid-4 stats">
+        <div class="card stat">
+          <span class="stat-value">{{ player().gamesPlayed | number }}</span>
+          <span class="stat-label">Games played</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-value">{{ player().wins | number }}</span>
+          <span class="stat-label">Wins</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-value">{{ winRate() }}%</span>
+          <span class="stat-label">Win rate</span>
+        </div>
+        <div class="card stat">
+          <span class="stat-value">#{{ weeklyRank() }}</span>
+          <span class="stat-label">Weekly rank</span>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <section class="block">
+        <div class="section-header">
+          <h2 class="section-title">Achievements</h2>
+        </div>
+        <div class="grid grid-3">
+          @for (item of achievements(); track item.title) {
+            <div class="card achievement" [class.done]="item.done">
+              <span class="ach-icon" aria-hidden="true">{{ item.icon }}</span>
+              <div>
+                <strong>{{ item.title }}</strong>
+                <span class="text-muted small">{{ item.text }}</span>
+              </div>
+              <span class="check" aria-hidden="true">{{ item.done ? '✓' : '🔒' }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Coin history -->
+      <section class="block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Coin history</h2>
+            <p class="section-subtitle">
+              Earned <span class="earn">+{{ totalEarned() | number }}</span> ·
+              Spent <span class="spend">-{{ totalSpent() | number }}</span>
+            </p>
+          </div>
+          <a routerLink="/games" class="btn btn-ghost btn-sm">Earn more →</a>
+        </div>
+
+        <div class="card history">
+          @for (tx of transactions(); track tx.id) {
+            <div class="tx">
+              <span class="tx-icon" [class.earn-bg]="tx.type === 'earn'" [class.spend-bg]="tx.type === 'redeem'" aria-hidden="true">
+                {{ tx.type === 'earn' ? '↑' : '↓' }}
+              </span>
+              <div class="tx-info">
+                <strong>{{ tx.title }}</strong>
+                <span class="text-muted small">{{ tx.date | date:'MMM d, y · h:mm a' }}</span>
+              </div>
+              <span class="tx-amount" [class.earn]="tx.type === 'earn'" [class.spend]="tx.type === 'redeem'">
+                {{ tx.amount > 0 ? '+' : '' }}{{ tx.amount | number }}
+              </span>
+            </div>
+          } @empty {
+            <div class="empty-state">No transactions yet. Play a game to earn your first coins!</div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

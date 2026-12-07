@@ -1,0 +1,221 @@
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <span class="badge badge-purple pulse">🔥 New: Player surveys are live</span>
+      <h1>Play Games. Complete Surveys. <span class="text-gradient">Earn Rewards.</span></h1>
+      <p>
+        Playqora is the gaming platform that pays you back. Jump into free games, answer quick
+        surveys, collect coins with everything you do and redeem them for real rewards.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/games" class="btn btn-primary btn-lg">🎮 Start playing</a>
+        <a routerLink="/surveys" class="btn btn-ghost btn-lg">📋 Explore surveys</a>
+      </div>
+      <ul class="hero-trust">
+        <li>✔ Free forever</li>
+        <li>✔ No downloads</li>
+        <li>✔ Real rewards</li>
+      </ul>
+    </div>
+
+    <!-- Floating stat cards -->
+    <div class="hero-stats reveal reveal-2">
+      <div class="card stat">
+        <span class="stat-value text-gradient">{{ totalGames() }}+</span>
+        <span class="stat-label">Free games</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value text-gradient">{{ totalSurveys() }}</span>
+        <span class="stat-label">Open surveys</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value text-gradient">{{ playersOnline() | number }}</span>
+        <span class="stat-label"><span class="live-dot" aria-hidden="true"></span> Players online</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value text-gradient">2.4M</span>
+        <span class="stat-label">Coins paid this week</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Featured games ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Games</span>
+        <h2 class="section-title">Featured games</h2>
+        <p class="section-subtitle">Hand-picked favourites from the community. Every play earns coins.</p>
+      </div>
+      <a routerLink="/games" class="btn btn-ghost btn-sm">View all games →</a>
+    </div>
+
+    <div class="grid grid-4 stagger">
+      @for (game of featuredGames(); track game.id) {
+        <app-game-card [game]="game" (play)="onPlay($event)" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Surveys ===== -->
+<section class="section surveys-section" id="surveys">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Surveys</span>
+        <h2 class="section-title">Quick player surveys</h2>
+        <p class="section-subtitle">A few questions, a couple of minutes, and your opinion shapes what we build next.</p>
+      </div>
+      <a routerLink="/surveys" class="btn btn-ghost btn-sm">All surveys →</a>
+    </div>
+
+    <div class="grid grid-4 stagger">
+      @for (survey of surveys(); track survey.id) {
+        <a [routerLink]="['/surveys', survey.id]" class="card survey-card" [class.done]="isSurveyCompleted(survey.id)">
+          <div class="survey-top">
+            <span class="survey-icon" aria-hidden="true">{{ survey.icon }}</span>
+            @if (isSurveyCompleted(survey.id)) {
+              <span class="badge badge-green">Completed</span>
+            } @else {
+              <span class="badge badge-purple">{{ survey.questions.length }} questions</span>
+            }
+          </div>
+          <h3>{{ survey.title }}</h3>
+          <p class="text-muted">{{ survey.description }}</p>
+          <div class="survey-meta">
+            <span class="text-muted">⏱ About {{ survey.minutes }} min</span>
+            <span class="survey-go">Start →</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Rewards ===== -->
+<section class="section" id="rewards">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Rewards</span>
+        <h2 class="section-title">Your coins, your rewards</h2>
+        <p class="section-subtitle">Earn with every game and survey, then spend in the rewards shop.</p>
+      </div>
+      <a routerLink="/rewards" class="btn btn-ghost btn-sm">Rewards shop →</a>
+    </div>
+
+    <div class="rewards-layout">
+      <!-- Balance card -->
+      <div class="card balance">
+        <span class="text-muted">Your balance</span>
+        <span class="balance-value">🪙 {{ player().coins | number }}</span>
+        <div class="balance-level">
+          <span>Level {{ level() }} · {{ currentTier().icon }} {{ currentTier().name }}</span>
+          <span class="text-muted">{{ levelProgress() }}% to next level</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" [style.width.%]="levelProgress()"></div>
+        </div>
+        <div class="balance-rewards">
+          @for (reward of spotlightRewards(); track reward.id) {
+            <span class="mini-reward" [title]="reward.title">
+              <span aria-hidden="true">{{ reward.icon }}</span>
+              <span class="cost">{{ reward.cost | number }}</span>
+            </span>
+          }
+        </div>
+        <a routerLink="/rewards" class="btn btn-primary btn-sm">Redeem coins</a>
+      </div>
+
+      <!-- Ways to earn -->
+      <div class="earn-grid">
+        @for (way of earnWays; track way.title) {
+          <a [routerLink]="way.link" class="card earn">
+            <span class="earn-icon" aria-hidden="true">{{ way.icon }}</span>
+            <div>
+              <h3>{{ way.title }}</h3>
+              <p class="text-muted">{{ way.text }}</p>
+            </div>
+            <span class="earn-amount">🪙 {{ way.amount }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Getting started</span>
+        <h2 class="section-title">How Playqora works</h2>
+        <p class="section-subtitle">Four simple steps from first click to first reward.</p>
+      </div>
+    </div>
+
+    <div class="steps stagger">
+      @for (step of steps; track step.title; let i = $index) {
+        <div class="card step">
+          <span class="step-number">0{{ i + 1 }}</span>
+          <span class="step-icon" aria-hidden="true">{{ step.icon }}</span>
+          <h3>{{ step.title }}</h3>
+          <p class="text-muted">{{ step.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Leaderboard preview ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Compete</span>
+        <h2 class="section-title">This week's top players</h2>
+        <p class="section-subtitle">Scores reset every Monday. Can you reach the top?</p>
+      </div>
+      <a routerLink="/leaderboard" class="btn btn-ghost btn-sm">Full leaderboard →</a>
+    </div>
+
+    <div class="card board">
+      @for (player of topPlayers(); track player.id; let i = $index) {
+        <div class="row" [class.me]="player.id === 'me'">
+          <span class="rank" [class.top]="i < 3">{{ i + 1 }}</span>
+          <span class="avatar" aria-hidden="true">{{ player.avatar }}</span>
+          <span class="name">
+            {{ player.username }}
+            @if (player.id === 'me') { <span class="badge">You</span> }
+          </span>
+          <span class="score">{{ player.weeklyScore | number }} pts</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Call to action ===== -->
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div class="cta-inner">
+        <span class="cta-icon" aria-hidden="true">🚀</span>
+        <h2>Ready to turn playtime into rewards?</h2>
+        <p class="text-muted">Join thousands of players earning coins every day. It is free, forever.</p>
+        <div class="hero-actions">
+          <a routerLink="/games" class="btn btn-primary btn-lg">Play your first game</a>
+          <a routerLink="/surveys" class="btn btn-ghost btn-lg">Take a survey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

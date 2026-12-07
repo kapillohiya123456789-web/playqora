@@ -1,0 +1,62 @@
+<div class="container fade-up">
+  <div class="page-header">
+    <span class="badge">🎮 {{ filteredGames().length }} games</span>
+    <h1>Game <span class="text-gradient">catalog</span></h1>
+    <p>Every game is free to play and pays out coins. Filter by category or search for a title.</p>
+  </div>
+
+  <!-- Toolbar: search + sort -->
+  <div class="toolbar">
+    <label class="search">
+      <span aria-hidden="true">🔍</span>
+      <!-- [(ngModel)] keeps the input and the `search` signal in sync -->
+      <input
+        type="search"
+        placeholder="Search games..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        aria-label="Search games"
+      />
+    </label>
+
+    <label class="sort">
+      <span class="text-muted">Sort by</span>
+      <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)" aria-label="Sort games">
+        <option value="popular">Most popular</option>
+        <option value="rating">Highest rated</option>
+        <option value="coins">Most coins</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Category chips -->
+  <div class="chips" role="group" aria-label="Filter by category">
+    <button type="button" class="chip" [class.active]="selectedCategory() === 'All'" (click)="selectCategory('All')">
+      All
+    </button>
+    @for (category of categories(); track category) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <!-- Results -->
+  @if (filteredGames().length > 0) {
+    <div class="grid grid-4 results">
+      @for (game of filteredGames(); track game.id) {
+        <app-game-card [game]="game" (play)="onPlay($event)" />
+      }
+    </div>
+  } @else {
+    <div class="card empty-state">
+      <p>No games match your search.</p>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="clearFilters()">Clear filters</button>
+    </div>
+  }
+</div>

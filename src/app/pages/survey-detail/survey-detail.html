@@ -1,0 +1,84 @@
+<div class="container fade-up">
+  @if (survey(); as survey) {
+    <a routerLink="/surveys" class="back-link">← All surveys</a>
+
+    @switch (step()) {
+      <!-- 1. Intro -->
+      @case ('intro') {
+        <div class="card intro">
+          <span class="survey-icon" aria-hidden="true">{{ survey.icon }}</span>
+          <h1>{{ survey.title }}</h1>
+          <p class="text-muted">{{ survey.description }}</p>
+          <div class="intro-meta">
+            <span class="badge">{{ survey.questions.length }} questions</span>
+            <span class="badge badge-purple">⏱ About {{ survey.minutes }} min</span>
+            @if (alreadyCompleted()) {
+              <span class="badge badge-green">Completed</span>
+            }
+          </div>
+          <button type="button" class="btn btn-primary" (click)="start()">
+            @if (alreadyCompleted()) { Take it again } @else { Start survey }
+          </button>
+        </div>
+      }
+
+      <!-- 2. Questions, one at a time -->
+      @case ('questions') {
+        @if (currentQuestion(); as question) {
+          <div class="card question-card">
+            <div class="question-progress">
+              <span>Question {{ questionIndex() + 1 }} of {{ totalQuestions() }}</span>
+              <span class="text-muted">{{ progress() }}%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-fill" [style.width.%]="progress()"></div>
+            </div>
+
+            <h2>{{ question.text }}</h2>
+
+            <div class="options" role="group" [attr.aria-label]="question.text">
+              @for (option of question.options; track option) {
+                <button
+                  type="button"
+                  class="chip"
+                  [class.active]="currentAnswer() === option"
+                  [attr.aria-pressed]="currentAnswer() === option"
+                  (click)="selectAnswer(option)"
+                >
+                  {{ option }}
+                </button>
+              }
+            </div>
+
+            <div class="question-actions">
+              <button type="button" class="btn btn-ghost btn-sm" [disabled]="questionIndex() === 0" (click)="back()">Back</button>
+              @if (isLastQuestion()) {
+                <button type="button" class="btn btn-primary" [disabled]="!currentAnswer()" (click)="submit()">Submit survey</button>
+              } @else {
+                <button type="button" class="btn btn-primary" [disabled]="!currentAnswer()" (click)="next()">Next</button>
+              }
+            </div>
+          </div>
+        }
+      }
+
+      <!-- 3. Completion message -->
+      @case ('done') {
+        <div class="card intro">
+          <span class="survey-icon" aria-hidden="true">🎉</span>
+          <h1>Thank you!</h1>
+          <p class="text-muted">Your answers to "{{ survey.title }}" were submitted. We read every response.</p>
+          <div class="intro-meta">
+            <a routerLink="/surveys" class="btn btn-primary">Back to surveys</a>
+            <button type="button" class="btn btn-ghost" (click)="start()">Take it again</button>
+          </div>
+        </div>
+      }
+    }
+  } @else {
+    <div class="card empty-state">
+      <p>That survey does not exist.</p>
+      <a routerLink="/surveys" class="btn btn-ghost btn-sm">Back to surveys</a>
+    </div>
+  }
+</div>

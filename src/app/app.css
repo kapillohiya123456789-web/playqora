@@ -1,0 +1,36 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-main {
+  flex: 1;
+}
+
+/* Pop-up message at the bottom of the screen */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: calc(100% - 2rem);
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  font-weight: 600;
+  animation: toast-in 0.3s ease;
+}
+
+.toast-error {
+  border-color: var(--neon-red);
+  box-shadow: 0 0 24px rgba(248, 113, 113, 0.35);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

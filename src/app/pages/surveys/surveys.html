@@ -1,0 +1,36 @@
+<div class="container fade-up">
+  <div class="page-header">
+    <span class="badge badge-purple">📋 {{ surveys().length }} surveys</span>
+    <h1>Player <span class="text-gradient">surveys</span></h1>
+    <p>Share your opinion in a few quick questions and help shape Playqora.</p>
+  </div>
+
+  <!-- Survey cards -->
+  <div class="grid grid-2">
+    @for (survey of surveys(); track survey.id) {
+      <article class="card survey" [class.done]="isCompleted(survey.id)">
+        <div class="survey-top">
+          <span class="survey-icon" aria-hidden="true">{{ survey.icon }}</span>
+          @if (isCompleted(survey.id)) {
+            <span class="badge badge-green">Completed</span>
+          } @else {
+            <span class="badge">{{ survey.questions.length }} questions</span>
+          }
+        </div>
+        <h3>{{ survey.title }}</h3>
+        <p class="text-muted">{{ survey.description }}</p>
+
+        <div class="survey-meta">
+          <span class="text-muted">⏱ About {{ survey.minutes }} min</span>
+          <a [routerLink]="['/surveys', survey.id]" class="btn btn-sm" [class.btn-primary]="!isCompleted(survey.id)" [class.btn-ghost]="isCompleted(survey.id)">
+            @if (isCompleted(survey.id)) { View survey } @else { Start survey }
+          </a>
+        </div>
+      </article>
+    } @empty {
+      <div class="card empty-state">
+        <p>No surveys right now. Check back soon.</p>
+      </div>
+    }
+  </div>
+</div>

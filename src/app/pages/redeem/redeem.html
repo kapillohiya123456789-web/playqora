@@ -1,0 +1,177 @@
+<div class="container fade-up">
+  <div class="page-header">
+    <h1>Redeem <span class="text-gradient">points</span></h1>
+    <p>Turn the points you earned into money through Paytm, UPI or PayPal.</p>
+  </div>
+
+  <!-- Demo notice -->
+  <div class="card demo-note" role="note">
+    <strong>Demo mode.</strong>
+    <span class="text-muted">No payment provider is connected yet. Requests are recorded on this page for testing only and no real money is transferred. Payment details are not stored.</span>
+  </div>
+
+  <div class="redeem-layout">
+    <div class="redeem-main">
+      <!-- Balance -->
+      <div class="card balance">
+        <div>
+          <span class="text-muted">Available points</span>
+          <span class="balance-points"><svg class="coin-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.25"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> {{ player().coins | number }}</span>
+        </div>
+        <div>
+          <span class="text-muted">Worth via {{ selectedMethod().id }}</span>
+          <span class="balance-value">{{ balanceValue() }}</span>
+          <span class="text-muted balance-rate">{{ rateText() }}</span>
+        </div>
+        <div>
+          <span class="text-muted">Minimum redeem</span>
+          <span class="balance-min">{{ minPoints }} points ({{ minValue() }})</span>
+        </div>
+      </div>
+
+      @switch (step()) {
+        <!-- 3. Result -->
+        @case ('done') {
+          @if (submitted(); as request) {
+            <div class="card confirm" role="status">
+              <span class="confirm-icon" aria-hidden="true">✅</span>
+              <h2>Redeem Request Submitted</h2>
+              <p class="text-muted">
+                Request <strong>{{ request.id }}</strong> for <strong>{{ request.value }}</strong>
+                ({{ request.points | number }} points) to <strong>{{ mask(request.destination) }}</strong> via {{ request.method }}
+                is now <span class="badge badge-gold">Pending</span>. Nothing has been paid yet.
+              </p>
+              <button type="button" class="btn btn-primary" (click)="reset()">Make another request</button>
+            </div>
+          }
+        }
+
+        <!-- 2. Review -->
+        @case ('review') {
+          <div class="card review">
+            <h2>Review your request</h2>
+            <p class="text-muted">Check the details below. Points are deducted when you confirm.</p>
+            <dl class="review-list">
+              <div><dt>Payment method</dt><dd>{{ selectedMethod().icon }} {{ selectedMethod().id }}</dd></div>
+              <div><dt>{{ selectedMethod().fieldLabel }}</dt><dd>{{ details().trim() }}</dd></div>
+              <div><dt>Points to redeem</dt><dd>{{ selectedAmount() | number }} points</dd></div>
+              <div><dt>You receive</dt><dd class="money">{{ payoutValue() }}</dd></div>
+              <div><dt>Balance after</dt><dd>{{ player().coins - selectedAmount() | number }} points</dd></div>
+            </dl>
+            <div class="review-actions">
+              <button type="button" class="btn btn-ghost" (click)="edit()">Edit</button>
+              <button type="button" class="btn btn-primary" (click)="confirm()">Confirm and submit</button>
+            </div>
+          </div>
+        }
+
+        <!-- 1. Form -->
+        @default {
+          @if (!canRedeemAnything()) {
+            <div class="card empty-state">
+              <p>You need <strong>{{ pointsToMinimum() | number }}</strong> more points to reach the {{ minPoints }}-point minimum. Earn more by playing games or completing surveys.</p>
+              <div class="empty-actions">
+                <a routerLink="/games" class="btn btn-primary btn-sm">🎮 Play games</a>
+                <a routerLink="/surveys" class="btn btn-ghost btn-sm">📋 Take a survey</a>
+              </div>
+            </div>
+          } @else {
+            <h2 class="step-title">1. Choose a payment method</h2>
+            <div class="grid grid-3 methods" role="radiogroup" aria-label="Payment method">
+              @for (method of methods; track method.id) {
+                <button
+                  type="button"
+                  class="card method"
+                  role="radio"
+                  [class.selected]="selectedMethod().id === method.id"
+                  [attr.aria-checked]="selectedMethod().id === method.id"
+                  (click)="selectMethod(method)"
+                >
+                  <span class="method-head">
+                    <span class="method-icon" aria-hidden="true">{{ method.icon }}</span>
+                    @if (selectedMethod().id === method.id) { <span class="badge">Selected</span> }
+                  </span>
+                  <h3>{{ method.id }}</h3>
+                  <span class="text-muted">{{ method.description }}</span>
+                  <span class="method-rate">100 pts = {{ method.currency }}{{ method.ratePer100 | number: '1.2-2' }}</span>
+                </button>
+              }
+            </div>
+
+            <h2 class="step-title">2. Choose an amount</h2>
+            <div class="chips" role="group" aria-label="Points to redeem">
+              @for (points of amounts; track points) {
+                <button
+                  type="button"
+                  class="chip"
+                  [class.active]="selectedAmount() === points"
+                  [disabled]="!isAffordable(points)"
+                  [attr.aria-pressed]="selectedAmount() === points"
+                  [attr.title]="isAffordable(points) ? null : 'Not enough points'"
+                  (click)="selectAmount(points)"
+                >
+                  {{ points | number }} pts → {{ selectedMethod().currency }}{{ (points / 100) * selectedMethod().ratePer100 | number: '1.2-2' }}
+                </button>
+              }
+            </div>
+            <p class="text-muted hint">Greyed-out amounts are above your balance.</p>
+
+            <h2 class="step-title">3. Enter payment details</h2>
+            <form class="card form" (ngSubmit)="review()" novalidate>
+              <label for="redeem-details">{{ selectedMethod().fieldLabel }}</label>
+              <input
+                id="redeem-details"
+                name="details"
+                [type]="selectedMethod().inputType"
+                [placeholder]="selectedMethod().placeholder"
+                [attr.inputmode]="selectedMethod().inputType === 'tel' ? 'numeric' : null"
+                [attr.aria-invalid]="details() !== '' && !detailsValid()"
+                aria-describedby="redeem-details-help"
+                [ngModel]="details()"
+                (ngModelChange)="details.set($event)"
+                autocomplete="off"
+              />
+              <span id="redeem-details-help" class="field-help" [class.field-error]="details() && !detailsValid()" role="status">
+                @if (details() && !detailsValid()) { Please enter a valid {{ selectedMethod().fieldLabel }}. }
+                @else { Used only for this request. Not stored. }
+              </span>
+
+              <div class="summary">
+                <span>{{ selectedAmount() | number }} points → <strong class="money">{{ payoutValue() }}</strong> via {{ selectedMethod().id }}</span>
+                <button type="submit" class="btn btn-primary" [disabled]="!canSubmit()">Redeem now</button>
+              </div>
+            </form>
+          }
+        }
+      }
+    </div>
+
+    <!-- Redeem history -->
+    <aside class="card history" aria-label="Redeem history">
+      <h2>Redeem history</h2>
+      @for (request of history(); track request.id) {
+        <div class="history-row">
+          <div>
+            <strong>{{ request.value }} via {{ request.method }}</strong>
+            <span class="text-muted">{{ request.points | number }} pts · {{ mask(request.destination) }}</span>
+            <span class="text-muted">{{ request.id }} · {{ request.date | date: 'mediumDate' }}</span>
+          </div>
+          <span
+            class="badge"
+            [class.badge-green]="request.status === 'Paid'"
+            [class.badge-gold]="request.status === 'Pending'"
+            [class.badge-purple]="request.status === 'Approved'"
+            [class.badge-red]="request.status === 'Rejected'"
+          >{{ request.status }}</span>
+        </div>
+      } @empty {
+        <p class="text-muted">No requests yet.</p>
+      }
+      <dl class="status-help">
+        @for (entry of statusHelp; track entry[0]) {
+          <div><dt>{{ entry[0] }}</dt><dd class="text-muted">{{ entry[1] }}</dd></div>
+        }
+      </dl>
+    </aside>
+  </div>
+</div>

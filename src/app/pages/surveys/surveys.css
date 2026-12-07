@@ -1,0 +1,43 @@
+/* Survey card */
+.survey {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.survey:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+.survey.done {
+  opacity: 0.75;
+}
+
+.survey-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.survey-icon {
+  font-size: 2.5rem;
+}
+
+.survey h3 {
+  font-size: 1.1rem;
+}
+
+.survey p {
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.survey-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
