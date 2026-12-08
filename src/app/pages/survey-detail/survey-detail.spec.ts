@@ -6,6 +6,7 @@ import { SurveyService } from '../../core/survey.service';
 
 describe('SurveyDetail', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [SurveyDetail],
       providers: [

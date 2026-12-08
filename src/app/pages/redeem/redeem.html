@@ -7,7 +7,7 @@
   <!-- Demo notice -->
   <div class="card demo-note" role="note">
     <strong>Demo mode.</strong>
-    <span class="text-muted">No payment provider is connected yet. Requests are recorded on this page for testing only and no real money is transferred. Payment details are not stored.</span>
+    <span class="text-muted">No payment provider is connected yet. Requests are recorded for testing only and no real money is transferred. Only a masked copy of your payment details (for example 98******10) is kept in this browser's demo history; the full number or address is never saved.</span>
   </div>
 
   <div class="redeem-layout">
@@ -16,7 +16,7 @@
       <div class="card balance">
         <div>
           <span class="text-muted">Available points</span>
-          <span class="balance-points"><svg class="coin-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.25"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> {{ player().coins | number }}</span>
+          <span class="balance-points"><app-coin-icon class="coin-icon" /> {{ player().coins | number }}</span>
         </div>
         <div>
           <span class="text-muted">Worth via {{ selectedMethod().id }}</span>
@@ -133,7 +133,7 @@
               />
               <span id="redeem-details-help" class="field-help" [class.field-error]="details() && !detailsValid()" role="status">
                 @if (details() && !detailsValid()) { Please enter a valid {{ selectedMethod().fieldLabel }}. }
-                @else { Used only for this request. Not stored. }
+                @else { Only a masked copy is kept in this browser. }
               </span>
 
               <div class="summary">

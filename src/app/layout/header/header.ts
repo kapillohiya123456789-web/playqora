@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PlayerService } from '../../core/player.service';
+import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
 /** Top navigation bar shown on every page. */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, DecimalPipe],
+  imports: [RouterLink, RouterLinkActive, DecimalPipe, CoinIcon],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

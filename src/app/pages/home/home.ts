@@ -7,11 +7,12 @@ import { RewardService } from '../../core/reward.service';
 import { SurveyService } from '../../core/survey.service';
 import { Game } from '../../core/models';
 import { GameCard } from '../../shared/game-card/game-card';
+import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
 /** Landing page: hero, featured games, surveys, rewards, how it works, leaderboard preview, call to action. */
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DecimalPipe, GameCard],
+  imports: [RouterLink, DecimalPipe, GameCard, CoinIcon],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -23,7 +24,6 @@ export class Home {
 
   readonly featuredGames = this.gameService.featuredGames;
   readonly totalGames = computed(() => this.gameService.games().length);
-  readonly playersOnline = this.gameService.totalPlayersOnline;
 
   /** Surveys shown on the home page (the first four). */
   readonly surveys = computed(() => this.surveyService.surveys().slice(0, 4));
@@ -43,19 +43,24 @@ export class Home {
   /** The top 5 players this week. */
   readonly topPlayers = computed(() => this.playerService.weeklyRanking().slice(0, 5));
 
-  /** Ways to earn coins. Amounts match the placeholder activity data. */
+  /**
+   * Ways to earn coins. Only "Play a game" adds demo coins today (the biggest
+   * sample game pays 50). The other three are planned and are labelled as such,
+   * so the page does not promise coins the site does not give.
+   */
   readonly earnWays = [
-    { icon: '🎮', title: 'Play a game', text: 'Every session pays out coins and XP.', amount: 'up to 60', link: '/games' },
-    { icon: '📋', title: 'Complete a survey', text: 'Answer a few quick questions.', amount: '+50', link: '/surveys' },
-    { icon: '📅', title: 'Daily login bonus', text: 'Come back every day to claim it.', amount: '+100', link: '/profile' },
-    { icon: '🏆', title: 'Weekly leaderboard', text: 'Finish in the top ranks on Monday.', amount: '+500', link: '/leaderboard' },
+    { icon: '🎮', title: 'Play a game', text: 'Each demo session adds sample coins and XP.', amount: 'up to 50', coins: true, link: '/games' },
+    { icon: '📋', title: 'Complete a survey', text: 'Sample surveys preview the flow. No coins are added yet.', amount: 'No coins yet', coins: false, link: '/surveys' },
+    { icon: '📅', title: 'Daily login bonus', text: 'Planned feature. Not available in the demo.', amount: 'Planned', coins: false, link: '/profile' },
+    { icon: '🏆', title: 'Weekly leaderboard', text: 'Planned feature. Sample scores only, no prizes yet.', amount: 'Planned', coins: false, link: '/leaderboard' },
   ];
 
   readonly steps = [
-    { icon: '🎮', title: 'Play games', text: 'Pick any game from the catalog. Every session earns you coins and XP.' },
-    { icon: '📋', title: 'Complete surveys', text: 'Share your opinion in short surveys and bank extra coins.' },
-    { icon: '🪙', title: 'Collect coins', text: 'Coins stack up in your wallet. Climb tiers to unlock bigger bonuses.' },
-    { icon: '🎁', title: 'Redeem rewards', text: 'Swap coins for gift cards, boosts, in-game items and merch.' },
+    { icon: '🎮', title: 'Play games', text: 'Pick a sample game from the catalog. Each demo session adds coins and XP.' },
+    { icon: '📋', title: 'Complete surveys', text: 'Answer short sample surveys to see how the survey flow works.' },
+    // 'coin' draws the shared coin icon instead of an emoji (see home.html).
+    { icon: 'coin', title: 'Collect coins', text: 'Demo coins collect in your wallet. Tiers and bonuses are previews.' },
+    { icon: '🎁', title: 'Redeem rewards', text: 'Preview how coins would be redeemed. Demo only, no real payouts yet.' },
   ];
 
   isSurveyCompleted(surveyId: string): boolean {

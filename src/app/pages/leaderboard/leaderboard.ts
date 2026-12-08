@@ -3,13 +3,14 @@ import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PlayerService } from '../../core/player.service';
 import { Player } from '../../core/models';
+import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
 type Period = 'weekly' | 'alltime';
 
 /** Ranked list of players with weekly and all-time tabs. */
 @Component({
   selector: 'app-leaderboard',
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, CoinIcon],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.css',
 })

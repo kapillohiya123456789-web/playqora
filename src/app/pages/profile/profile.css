@@ -87,6 +87,25 @@
 
 .block { margin-top: 2.5rem; }
 
+/* Demo data reset */
+.demo-reset-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+}
+
+.demo-reset-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.demo-reset-card p {
+  max-width: 48ch;
+}
+
 /* Achievements */
 .achievement {
   display: flex;

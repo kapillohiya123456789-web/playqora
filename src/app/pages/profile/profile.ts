@@ -3,17 +3,22 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PlayerService, XP_PER_LEVEL } from '../../core/player.service';
 import { RewardService } from '../../core/reward.service';
+import { DemoStorage } from '../../core/demo-storage.service';
+import { NotificationService } from '../../core/notification.service';
+import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
 /** The logged-in player's profile: level, coins, stats and coin history. */
 @Component({
   selector: 'app-profile',
-  imports: [DatePipe, DecimalPipe, RouterLink],
+  imports: [DatePipe, DecimalPipe, RouterLink, CoinIcon],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
 export class Profile {
   private readonly playerService = inject(PlayerService);
   private readonly rewardService = inject(RewardService);
+  private readonly storage = inject(DemoStorage);
+  private readonly notifications = inject(NotificationService);
 
   readonly player = this.playerService.player;
   readonly level = this.playerService.level;
@@ -46,4 +51,17 @@ export class Profile {
       { icon: '👑', title: 'Legend', text: 'Reach 1,000 wins', done: p.wins >= 1000 },
     ];
   });
+
+  /** Asks for confirmation, then puts all demo progress back to the sample data. */
+  resetDemoData(): void {
+    const confirmed =
+      typeof window !== 'undefined' &&
+      window.confirm(
+        'Reset demo data?\n\nCoins, coin history, completed surveys and redeem requests go back to the original sample values. Only this browser is affected.',
+      );
+    if (!confirmed) return;
+
+    this.storage.resetAll();
+    this.notifications.show('Demo data reset to the original sample values.');
+  }
 }

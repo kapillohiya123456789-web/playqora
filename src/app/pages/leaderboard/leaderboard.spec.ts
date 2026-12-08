@@ -4,6 +4,7 @@ import { Leaderboard } from './leaderboard';
 
 describe('Leaderboard', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Leaderboard],
       providers: [provideRouter([])],

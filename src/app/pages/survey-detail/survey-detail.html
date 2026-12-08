@@ -12,6 +12,7 @@
           <div class="intro-meta">
             <span class="badge">{{ survey.questions.length }} questions</span>
             <span class="badge badge-purple">⏱ About {{ survey.minutes }} min</span>
+            <span class="badge badge-gold">Demo survey</span>
             @if (alreadyCompleted()) {
               <span class="badge badge-green">Completed</span>
             }
@@ -67,7 +68,7 @@
         <div class="card intro">
           <span class="survey-icon" aria-hidden="true">🎉</span>
           <h1>Thank you!</h1>
-          <p class="text-muted">Your answers to "{{ survey.title }}" were submitted. We read every response.</p>
+          <p class="text-muted">You finished the demo survey "{{ survey.title }}". Answers are not saved and no reward is given in this preview.</p>
           <div class="intro-meta">
             <a routerLink="/surveys" class="btn btn-primary">Back to surveys</a>
             <button type="button" class="btn btn-ghost" (click)="start()">Take it again</button>

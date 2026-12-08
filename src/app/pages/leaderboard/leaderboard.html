@@ -2,7 +2,12 @@
   <div class="page-header">
     <span class="badge badge-purple">🏆 You are ranked #{{ myRank() }}</span>
     <h1>Leader<span class="text-gradient">board</span></h1>
-    <p>Compete against players around the world. Weekly scores reset every Monday at 00:00 UTC.</p>
+    <p>Sample leaderboard with simulated players. Scores do not reset and no prizes are awarded in the demo.</p>
+  </div>
+
+  <div class="card demo-note" role="note">
+    <strong>Demo preview.</strong>
+    <span class="text-muted">The players and scores shown here are sample data, not real users. Prizes are demo coins with no cash value.</span>
   </div>
 
   <!-- Tabs -->
@@ -63,14 +68,14 @@
 
     <!-- Prize list -->
     <aside class="card prizes">
-      <h3>Weekly prizes</h3>
-      <p class="text-muted">Paid out in coins every Monday.</p>
+      <h3>Weekly prizes (planned)</h3>
+      <p class="text-muted">Planned prize table with sample values. Prizes are not awarded in the demo and have no cash value.</p>
       <ul>
         @for (prize of prizes; track prize.place) {
           <li>
             <span aria-hidden="true">{{ prize.icon }}</span>
             <span class="place">{{ prize.place }}</span>
-            <span class="coins">🪙 {{ prize.coins | number }}</span>
+            <span class="coins"><app-coin-icon /> {{ prize.coins | number }}</span>
           </li>
         }
       </ul>

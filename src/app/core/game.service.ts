@@ -21,11 +21,6 @@ export class GameService {
     return [...unique].sort();
   });
 
-  /** Total number of players online across all games. */
-  readonly totalPlayersOnline = computed(() =>
-    this.games().reduce((sum, g) => sum + g.playersOnline, 0),
-  );
-
   /** Find one game by its id. */
   getById(id: string): Game | undefined {
     return this.games().find((g) => g.id === id);

@@ -116,6 +116,12 @@ img {
   padding: 3.5rem 0;
 }
 
+/* When the browser jumps to a section by its id (e.g. /#how-it-works),
+   leave room for the sticky 68px header so the heading is not hidden under it. */
+section[id] {
+  scroll-margin-top: 68px;
+}
+
 .section-header {
   display: flex;
   align-items: flex-end;
@@ -157,6 +163,17 @@ img {
 .page-header p {
   color: var(--text-muted);
   max-width: 60ch;
+}
+
+/* Demo notice shown at the top of demo pages */
+.demo-note {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border-color: rgba(251, 191, 36, 0.4);
+  font-size: 0.9rem;
 }
 
 /* Cards */

@@ -4,6 +4,7 @@ import { Home } from './home';
 
 describe('Home', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Home],
       providers: [provideRouter([])],

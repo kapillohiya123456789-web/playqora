@@ -2,7 +2,7 @@
   <!-- "Artwork" made with a CSS gradient and an emoji -->
   <div class="art" [style.background]="game().gradient">
     <span class="art-icon" aria-hidden="true">{{ game().icon }}</span>
-    <span class="badge badge-gold coins">🪙 +{{ game().coinsPerPlay }}</span>
+    <span class="badge badge-gold coins"><app-coin-icon /> +{{ game().coinsPerPlay }} demo</span>
     @if (game().featured) {
       <span class="badge badge-purple featured">Featured</span>
     }
@@ -19,7 +19,7 @@
     <div class="footer">
       <span class="online">
         <span class="dot" aria-hidden="true"></span>
-        {{ game().playersOnline | number }} online
+        Demo game
       </span>
       <button type="button" class="btn btn-primary btn-sm" (click)="play.emit(game())">
         ▶ Play

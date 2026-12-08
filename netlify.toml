@@ -17,8 +17,9 @@
   status = 301
 
 # Real pages are served from their prerendered files (Netlify matches files first).
-# Any other address loads the client entry so the Angular router can handle it
-# (unknown addresses go to Home, as defined in app.routes.ts).
+# Any other address loads the client entry so the Angular router can handle it.
+# Unknown addresses show the "Page not found" page (see the "**" routes in
+# app.routes.ts and app.routes.server.ts).
 [[redirects]]
   from = "/*"
   to = "/index.csr.html"

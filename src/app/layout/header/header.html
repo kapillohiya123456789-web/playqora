@@ -23,7 +23,7 @@
     <div class="header-actions">
       <!-- Coin balance. Clicking it opens the profile page. -->
       <a routerLink="/profile" class="coin-pill" title="Your coin balance" (click)="closeMenu()">
-        <svg class="coin-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.25"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <app-coin-icon class="coin-icon" />
         <span>{{ player().coins | number }}</span>
       </a>
 

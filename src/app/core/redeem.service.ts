@@ -3,6 +3,7 @@ import { RedeemMethod, RedeemRequest } from './models';
 import { MOCK_REDEEM_REQUESTS } from './mock-data';
 import { PlayerService } from './player.service';
 import { NotificationService } from './notification.service';
+import { DemoStorage, isNonNegativeNumber, isRecord, isString } from './demo-storage.service';
 
 /** Everything the Redeem page needs to know about one payment method. */
 export interface PaymentMethod {
@@ -78,18 +79,51 @@ export function maskDestination(value: string): string {
   return v.length > 4 ? `${v.slice(0, 2)}${'*'.repeat(v.length - 4)}${v.slice(-2)}` : v;
 }
 
+const REDEEM_METHODS: readonly string[] = ['Paytm', 'UPI', 'PayPal'];
+const REDEEM_STATUSES: readonly string[] = ['Pending', 'Approved', 'Rejected', 'Paid'];
+
+/**
+ * Checks requests loaded from the browser's storage. A destination is only
+ * accepted in its masked form, so a full number or address can never come
+ * back in through storage either.
+ */
+function isRedeemRequestList(value: unknown): value is RedeemRequest[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (r) =>
+        isRecord(r) &&
+        isString(r['id']) &&
+        isString(r['method']) &&
+        REDEEM_METHODS.includes(r['method']) &&
+        isNonNegativeNumber(r['points']) &&
+        isString(r['value']) &&
+        isString(r['destination']) &&
+        r['destination'] === maskDestination(r['destination']) &&
+        isString(r['status']) &&
+        REDEEM_STATUSES.includes(r['status']) &&
+        isString(r['date']),
+    )
+  );
+}
+
 /**
  * Handles point redemption requests.
- * DEMO: no payment provider is connected. Requests are stored in memory only,
- * stay "Pending" and no real money is transferred.
+ * DEMO: no payment provider is connected. Requests are kept in this browser
+ * only (with a masked destination), stay "Pending" and no real money is transferred.
  */
 @Injectable({ providedIn: 'root' })
 export class RedeemService {
   private readonly playerService = inject(PlayerService);
   private readonly notifications = inject(NotificationService);
+  private readonly storage = inject(DemoStorage);
 
   readonly methods = PAYMENT_METHODS;
   readonly requests = signal<RedeemRequest[]>(MOCK_REDEEM_REQUESTS);
+
+  constructor() {
+    this.storage.persist('redeemRequests', this.requests, isRedeemRequestList, () => MOCK_REDEEM_REQUESTS);
+  }
 
   /** Money value of a number of points for the given method, e.g. "₹50.00". */
   formatValue(method: PaymentMethod, points: number): string {

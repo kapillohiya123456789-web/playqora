@@ -3,9 +3,43 @@ import { Game, Player, Reward, Transaction } from './models';
 import { MOCK_CURRENT_PLAYER, MOCK_PLAYERS, MOCK_TRANSACTIONS } from './mock-data';
 import { NotificationService } from './notification.service';
 import { RewardService } from './reward.service';
+import { DemoStorage, isFiniteNumber, isNonNegativeNumber, isRecord, isString } from './demo-storage.service';
 
 /** XP needed to go up one level. */
 export const XP_PER_LEVEL = 1000;
+
+// ---- Checks for data loaded from the browser's storage ----
+function isPlayer(value: unknown): value is Player {
+  return (
+    isRecord(value) &&
+    isString(value['id']) &&
+    isString(value['username']) &&
+    isString(value['avatar']) &&
+    isString(value['country']) &&
+    isString(value['joinedAt']) &&
+    isNonNegativeNumber(value['xp']) &&
+    isNonNegativeNumber(value['coins']) &&
+    isNonNegativeNumber(value['gamesPlayed']) &&
+    isNonNegativeNumber(value['wins']) &&
+    isNonNegativeNumber(value['weeklyScore']) &&
+    isNonNegativeNumber(value['allTimeScore'])
+  );
+}
+
+function isTransactionList(value: unknown): value is Transaction[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (t) =>
+        isRecord(t) &&
+        isString(t['id']) &&
+        (t['type'] === 'earn' || t['type'] === 'redeem') &&
+        isString(t['title']) &&
+        isFiniteNumber(t['amount']) &&
+        isString(t['date']),
+    )
+  );
+}
 
 /**
  * Manages the logged-in player: coins, XP, transactions,
@@ -15,12 +49,19 @@ export const XP_PER_LEVEL = 1000;
 export class PlayerService {
   private readonly notifications = inject(NotificationService);
   private readonly rewardService = inject(RewardService);
+  private readonly storage = inject(DemoStorage);
 
   /** The demo user who is logged in. */
   readonly player = signal<Player>(MOCK_CURRENT_PLAYER);
 
   /** Coin history, newest first. */
   readonly transactions = signal<Transaction[]>(MOCK_TRANSACTIONS);
+
+  constructor() {
+    // Demo progress survives a page refresh: it is kept in this browser only.
+    this.storage.persist('player', this.player, isPlayer, () => MOCK_CURRENT_PLAYER);
+    this.storage.persist('transactions', this.transactions, isTransactionList, () => MOCK_TRANSACTIONS);
+  }
 
   /** Other players (the leaderboard also includes the current player). */
   readonly otherPlayers = signal<Player[]>(MOCK_PLAYERS);
@@ -92,7 +133,7 @@ export class PlayerService {
 
     if (current.coins < reward.cost) {
       const missing = reward.cost - current.coins;
-      this.notifications.show(`🪙 Not enough coins. You need ${missing.toLocaleString()} more.`, 'error');
+      this.notifications.show(`Not enough coins. You need ${missing.toLocaleString()} more.`, 'error');
       return false;
     }
 

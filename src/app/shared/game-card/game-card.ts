@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { Game } from '../../core/models';
+import { CoinIcon } from '../coin-icon/coin-icon';
 
 /**
  * A reusable card that shows one game.
@@ -9,7 +9,7 @@ import { Game } from '../../core/models';
  */
 @Component({
   selector: 'app-game-card',
-  imports: [DecimalPipe],
+  imports: [CoinIcon],
   templateUrl: './game-card.html',
   styleUrl: './game-card.css',
 })

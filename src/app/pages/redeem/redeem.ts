@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { PlayerService } from '../../core/player.service';
 import { MIN_REDEEM_POINTS, PaymentMethod, REDEEM_AMOUNTS, REDEEM_STATUS_HELP, RedeemService, maskDestination } from '../../core/redeem.service';
 import { RedeemRequest } from '../../core/models';
+import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
 /** The three screens: fill in the form, review it, see the result. */
 type RedeemStep = 'form' | 'review' | 'done';
@@ -12,7 +13,7 @@ type RedeemStep = 'form' | 'review' | 'done';
 /** Redeem points for money through Paytm, UPI or PayPal (demo requests only). */
 @Component({
   selector: 'app-redeem',
-  imports: [DecimalPipe, DatePipe, FormsModule, RouterLink],
+  imports: [DecimalPipe, DatePipe, FormsModule, RouterLink, CoinIcon],
   templateUrl: './redeem.html',
   styleUrl: './redeem.css',
 })

@@ -43,6 +43,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/survey-detail/survey-detail').then((m) => m.SurveyDetail),
     title: 'Survey | Playqora',
   },
-  // Any unknown address goes back to the home page.
-  { path: '**', redirectTo: '' },
+  // Any unknown address shows the "Page not found" page (HTTP 404 on the server).
+  {
+    path: '**',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+    title: 'Page not found | Playqora',
+  },
 ];

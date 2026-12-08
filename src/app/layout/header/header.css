@@ -1,7 +1,17 @@
-.site-header {
+/*
+ * The sticky positioning lives on the component element (<app-header>) itself.
+ * If it were on .site-header inside it, the header could only "stick" within
+ * its own 68px wrapper and would scroll away with the page.
+ */
+:host {
+  display: block;
   position: sticky;
   top: 0;
   z-index: 50;
+}
+
+.site-header {
+  position: relative;
   background: rgba(10, 14, 26, 0.75);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -125,8 +135,10 @@
     right: 0;
     flex-direction: column;
     padding: 0.75rem 1.25rem 1rem;
-    background: rgba(10, 14, 26, 0.97);
+    /* Solid background so page text never shows through the open menu. */
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
     /* Hidden by default */
     display: none;
   }

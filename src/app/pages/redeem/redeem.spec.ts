@@ -6,6 +6,7 @@ import { RedeemService, maskDestination } from '../../core/redeem.service';
 
 describe('Redeem', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Redeem],
       providers: [provideRouter([])],

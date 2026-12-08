@@ -5,11 +5,11 @@
 
   <div class="container hero-inner">
     <div class="hero-copy reveal">
-      <span class="badge badge-purple pulse">🔥 New: Player surveys are live</span>
+      <span class="badge badge-purple pulse">🧪 Demo preview · sample data</span>
       <h1>Play Games. Complete Surveys. <span class="text-gradient">Earn Rewards.</span></h1>
       <p>
-        Playqora is the gaming platform that pays you back. Jump into free games, answer quick
-        surveys, collect coins with everything you do and redeem them for real rewards.
+        Playqora is a gaming and rewards platform in demo preview. The games, surveys, coins and
+        rewards shown here are sample data that show how the site will work. No real payouts yet.
       </p>
       <div class="hero-actions">
         <a routerLink="/games" class="btn btn-primary btn-lg">🎮 Start playing</a>
@@ -18,7 +18,7 @@
       <ul class="hero-trust">
         <li>✔ Free forever</li>
         <li>✔ No downloads</li>
-        <li>✔ Real rewards</li>
+        <li>✔ Demo preview</li>
       </ul>
     </div>
 
@@ -26,19 +26,19 @@
     <div class="hero-stats reveal reveal-2">
       <div class="card stat">
         <span class="stat-value text-gradient">{{ totalGames() }}+</span>
-        <span class="stat-label">Free games</span>
+        <span class="stat-label">Sample games</span>
       </div>
       <div class="card stat">
         <span class="stat-value text-gradient">{{ totalSurveys() }}</span>
-        <span class="stat-label">Open surveys</span>
+        <span class="stat-label">Sample surveys</span>
       </div>
       <div class="card stat">
-        <span class="stat-value text-gradient">{{ playersOnline() | number }}</span>
-        <span class="stat-label"><span class="live-dot" aria-hidden="true"></span> Players online</span>
+        <span class="stat-value text-gradient">Demo</span>
+        <span class="stat-label">All figures are sample data</span>
       </div>
       <div class="card stat">
-        <span class="stat-value text-gradient">2.4M</span>
-        <span class="stat-label">Coins paid this week</span>
+        <span class="stat-value text-gradient">0</span>
+        <span class="stat-label">Real payouts (none yet)</span>
       </div>
     </div>
   </div>
@@ -51,7 +51,7 @@
       <div>
         <span class="eyebrow">Games</span>
         <h2 class="section-title">Featured games</h2>
-        <p class="section-subtitle">Hand-picked favourites from the community. Every play earns coins.</p>
+        <p class="section-subtitle">Sample games that show how the catalog will look. Playing adds demo coins only.</p>
       </div>
       <a routerLink="/games" class="btn btn-ghost btn-sm">View all games →</a>
     </div>
@@ -106,16 +106,16 @@
       <div>
         <span class="eyebrow">Rewards</span>
         <h2 class="section-title">Your coins, your rewards</h2>
-        <p class="section-subtitle">Earn with every game and survey, then spend in the rewards shop.</p>
+        <p class="section-subtitle">Demo coins from sample games and surveys. They preview the redeem flow and have no cash value.</p>
       </div>
-      <a routerLink="/rewards" class="btn btn-ghost btn-sm">Rewards shop →</a>
+      <a routerLink="/redeem" class="btn btn-ghost btn-sm">Rewards shop →</a>
     </div>
 
     <div class="rewards-layout">
       <!-- Balance card -->
       <div class="card balance">
         <span class="text-muted">Your balance</span>
-        <span class="balance-value">🪙 {{ player().coins | number }}</span>
+        <span class="balance-value"><app-coin-icon /> {{ player().coins | number }}</span>
         <div class="balance-level">
           <span>Level {{ level() }} · {{ currentTier().icon }} {{ currentTier().name }}</span>
           <span class="text-muted">{{ levelProgress() }}% to next level</span>
@@ -131,7 +131,7 @@
             </span>
           }
         </div>
-        <a routerLink="/rewards" class="btn btn-primary btn-sm">Redeem coins</a>
+        <a routerLink="/redeem" class="btn btn-primary btn-sm">Redeem coins</a>
       </div>
 
       <!-- Ways to earn -->
@@ -143,7 +143,10 @@
               <h3>{{ way.title }}</h3>
               <p class="text-muted">{{ way.text }}</p>
             </div>
-            <span class="earn-amount">🪙 {{ way.amount }}</span>
+            <span class="earn-amount">
+              @if (way.coins) { <app-coin-icon /> }
+              {{ way.amount }}
+            </span>
           </a>
         }
       </div>
@@ -166,7 +169,11 @@
       @for (step of steps; track step.title; let i = $index) {
         <div class="card step">
           <span class="step-number">0{{ i + 1 }}</span>
-          <span class="step-icon" aria-hidden="true">{{ step.icon }}</span>
+          @if (step.icon === 'coin') {
+            <app-coin-icon class="step-icon step-icon-coin" />
+          } @else {
+            <span class="step-icon" aria-hidden="true">{{ step.icon }}</span>
+          }
           <h3>{{ step.title }}</h3>
           <p class="text-muted">{{ step.text }}</p>
         </div>
@@ -182,7 +189,7 @@
       <div>
         <span class="eyebrow">Compete</span>
         <h2 class="section-title">This week's top players</h2>
-        <p class="section-subtitle">Scores reset every Monday. Can you reach the top?</p>
+        <p class="section-subtitle">Simulated players and scores shown as sample data.</p>
       </div>
       <a routerLink="/leaderboard" class="btn btn-ghost btn-sm">Full leaderboard →</a>
     </div>
@@ -209,8 +216,8 @@
     <div class="cta">
       <div class="cta-inner">
         <span class="cta-icon" aria-hidden="true">🚀</span>
-        <h2>Ready to turn playtime into rewards?</h2>
-        <p class="text-muted">Join thousands of players earning coins every day. It is free, forever.</p>
+        <h2>Ready to try the demo?</h2>
+        <p class="text-muted">Play the sample games and surveys to see how Playqora will work. Free, no sign-up needed.</p>
         <div class="hero-actions">
           <a routerLink="/games" class="btn btn-primary btn-lg">Play your first game</a>
           <a routerLink="/surveys" class="btn btn-ghost btn-lg">Take a survey</a>

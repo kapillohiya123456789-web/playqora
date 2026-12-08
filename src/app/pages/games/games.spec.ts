@@ -4,6 +4,7 @@ import { Games } from './games';
 
 describe('Games', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Games],
       providers: [provideRouter([])],

@@ -289,10 +289,10 @@ export const MOCK_PLAYERS: Player[] = [
 
 export const MOCK_TRANSACTIONS: Transaction[] = [
   { id: 't1', type: 'earn', title: 'Played Galaxy Defender', amount: 35, date: '2026-12-06T18:42:00Z' },
-  { id: 't2', type: 'earn', title: 'Daily login bonus', amount: 100, date: '2026-12-06T09:05:00Z' },
+  { id: 't2', type: 'earn', title: 'Daily login bonus (sample record)', amount: 100, date: '2026-12-06T09:05:00Z' },
   { id: 't3', type: 'redeem', title: '2x XP Boost (24h)', amount: -800, date: '2026-12-05T20:15:00Z' },
   { id: 't4', type: 'earn', title: 'Played Neon Racer', amount: 40, date: '2026-12-05T19:30:00Z' },
-  { id: 't5', type: 'earn', title: 'Weekly leaderboard reward', amount: 500, date: '2026-12-01T00:00:00Z' },
+  { id: 't5', type: 'earn', title: 'Weekly leaderboard reward (sample record)', amount: 500, date: '2026-12-01T00:00:00Z' },
   { id: 't6', type: 'redeem', title: 'Neon Racer Car Skin', amount: -1200, date: '2026-11-28T16:20:00Z' },
 ];
 

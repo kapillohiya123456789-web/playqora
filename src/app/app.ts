@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { ApplicationRef, Component, afterNextRender, inject } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { NotificationService } from './core/notification.service';
+import { DemoStorage } from './core/demo-storage.service';
 
 /**
  * Root component. It draws the page "shell":
@@ -17,4 +19,19 @@ import { NotificationService } from './core/notification.service';
 })
 export class App {
   protected readonly notifications = inject(NotificationService);
+
+  constructor() {
+    // When a link scrolls to a section (e.g. /#how-it-works), leave room for the
+    // sticky 68px header so the section heading is not hidden under it.
+    inject(ViewportScroller).setOffset([0, 68]);
+
+    // Bring back the visitor's saved demo progress. This runs in the browser only,
+    // after the first render and once the app is stable (first page loaded and
+    // hydrated), so the restored values never clash with the prerendered HTML.
+    const appRef = inject(ApplicationRef);
+    const storage = inject(DemoStorage);
+    afterNextRender(() => {
+      appRef.whenStable().then(() => storage.restoreAll());
+    });
+  }
 }
