@@ -1,0 +1,101 @@
+/* Shared layout for the text pages: About, Contact, Privacy Policy, Terms & Conditions. */
+.info {
+  max-width: 760px;
+  padding-bottom: 3rem;
+}
+
+.info .page-header { margin-bottom: 1.5rem; }
+
+.info-card {
+  padding: 1.75rem 2rem;
+}
+
+.info-card + .info-card { margin-top: 1.25rem; }
+
+.info h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+}
+
+.info h2 + p,
+.info p + p,
+.info p + ul,
+.info ul + p {
+  margin-top: 0.6rem;
+}
+
+.info p,
+.info li {
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.info ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.info strong { color: var(--text); }
+
+.info a:not(.btn) {
+  color: var(--neon-cyan);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.info dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 0.75rem 0 0;
+}
+
+.info dt { font-weight: 600; }
+.info dd { margin: 0; color: var(--text-muted); }
+
+.info .facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.info .fact {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.info .fact strong { font-size: 1.25rem; color: var(--neon-cyan); }
+.info .fact span { font-size: 0.85rem; }
+
+.info .updated {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.info .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .info-card { padding: 1.25rem 1.1rem; }
+  .info dl { grid-template-columns: 1fr; gap: 0.15rem 0; }
+  .info dd { margin-bottom: 0.6rem; }
+}
+
+.info .contact-link {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  padding: 0.35rem 0; /* comfortable tap target */
+}

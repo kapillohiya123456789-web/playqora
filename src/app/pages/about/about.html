@@ -1,0 +1,68 @@
+<div class="container info fade-up">
+  <div class="page-header">
+    <span class="badge badge-purple">Public pre-launch demo</span>
+    <h1>About <span class="text-gradient">Playqora</span></h1>
+    <p>Who runs Playqora, what it is today, and what is planned. Everything on this page is factual; nothing is inflated.</p>
+  </div>
+
+  <section class="card info-card" aria-labelledby="about-who">
+    <h2 id="about-who">Who operates Playqora</h2>
+    <p>
+      Playqora is operated by <strong>{{ operator }}</strong>, an independent developer based in
+      <strong>{{ city }}</strong>. It is not a registered company at this time. You can reach the operator at
+      <a [href]="'mailto:' + email">{{ email }}</a> or through the <a routerLink="/contact">contact page</a>.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="about-what">
+    <h2 id="about-what">What Playqora is</h2>
+    <p>
+      Playqora is a website for casual browser games with on-site demo coins. The goal is a simple place to play
+      licensed HTML5 games, with coins that track your own activity on your own device.
+    </p>
+    <p>
+      Today the site is a <strong>public pre-launch demo</strong>. It shows how the catalog, surveys, coin wallet
+      and redeem flow will look. It is not yet a live product.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="about-status">
+    <h2 id="about-status">Where things stand today</h2>
+    <div class="facts">
+      <div class="fact"><strong>0</strong><span>Registered users. There is no sign-up and no accounts.</span></div>
+      <div class="fact"><strong>0</strong><span>Real payouts. No payment method is connected.</span></div>
+      <div class="fact"><strong>{{ sampleGameCount }}</strong><span>Sample game cards. Pressing Play runs a short simulation, not a real game.</span></div>
+      <div class="fact"><strong>{{ sampleSurveyCount }}</strong><span>Sample surveys. Answers are not saved anywhere.</span></div>
+      <div class="fact"><strong>0</strong><span>Licensed third-party games. No game provider has approved Playqora yet.</span></div>
+    </div>
+    <ul>
+      <li>Demo coins have no cash value and cannot be withdrawn, transferred or sold.</li>
+      <li>Everything you do here is saved only in your own browser and is never sent to us.</li>
+      <li>There is no established traffic yet and we do not publish visitor numbers we cannot verify.</li>
+    </ul>
+  </section>
+
+  <section class="card info-card" aria-labelledby="about-next">
+    <h2 id="about-next">What is planned</h2>
+    <ul>
+      <li>Applying to licensed HTML5 game providers, starting with GameMonetize. No application has been approved and no provider game is on the site today. If a provider approves Playqora, their games will appear in the catalog under their licence terms, together with their advertising.</li>
+      <li>Playing third-party games will not earn coins, XP or achievements until the provider, GameMonetize, has confirmed in writing that rewarding play is permitted. Until then demo coins come only from the clearly labelled sample games.</li>
+      <li>Introducing real rewards, if ever, only after legal review in India and only with a verified, provider-backed system. Until then no earnings are promised.</li>
+      <li>Updating this page, the <a routerLink="/privacy">Privacy Policy</a> and the <a routerLink="/terms">Terms &amp; Conditions</a> before any third-party games, advertising or real rewards are introduced.</li>
+    </ul>
+  </section>
+
+  <section class="card info-card" aria-labelledby="about-promise">
+    <h2 id="about-promise">Our commitments</h2>
+    <ul>
+      <li>We never show invented users, rankings, testimonials, earnings or activity. If real data is not available, the site says so.</li>
+      <li>Demo content is always labelled as demo.</li>
+      <li>We do not collect personal data today, and we will say so plainly before that changes.</li>
+    </ul>
+    <div class="actions">
+      <a routerLink="/contact" class="btn btn-primary btn-sm">Contact us</a>
+      <a routerLink="/games" class="btn btn-ghost btn-sm">See the demo games</a>
+    </div>
+    <p class="updated text-muted">Last updated {{ updated }}.</p>
+  </section>
+</div>

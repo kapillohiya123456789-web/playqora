@@ -1,0 +1,115 @@
+<div class="container info fade-up">
+  <div class="page-header">
+    <h1>Terms &amp; <span class="text-gradient">Conditions</span></h1>
+    <p>The rules for using the Playqora demo preview. Last updated {{ updated }}.</p>
+  </div>
+
+  <section class="card info-card" aria-labelledby="tc-about">
+    <h2 id="tc-about">1. About these terms</h2>
+    <p>
+      <a [href]="siteUrl">{{ siteUrl }}</a> ("Playqora", "we") is operated by <strong>{{ operator }}</strong>,
+      {{ city }}. By using the site you agree to these terms. If you do not agree, please do not use the site.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-demo">
+    <h2 id="tc-demo">2. The site is a demo preview</h2>
+    <p>
+      Playqora is a public pre-launch demo. The games are sample cards that run a short simulation rather than a real
+      game, the surveys are samples whose answers are not saved, and the leaderboard, profile and redeem pages show
+      only what you did in your own browser. Any part of the demo may change, pause or be withdrawn at any time
+      without notice.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-coins">
+    <h2 id="tc-coins">3. Demo coins, points and rewards</h2>
+    <ul>
+      <li>Demo coins, points, XP, levels, tiers and achievements have <strong>no cash value</strong>. They are not money, not a voucher and not a promise of anything.</li>
+      <li>They <strong>cannot be withdrawn, redeemed for money, transferred, sold or exchanged</strong>.</li>
+      <li>The redeem page is a <strong>concept preview</strong>. <strong>No payment method is connected and real payouts are not available.</strong> Submitting a demo redeem request creates no obligation on Playqora to pay anything, and no payment has ever been made.</li>
+      <li>Nothing on the site is an offer of earnings, income or prizes. Features marked "planned" may never be built.</li>
+      <li>If licensed third-party games are added, <strong>playing them will not earn coins, points, XP or achievements</strong> until the game provider, GameMonetize, has confirmed in writing that rewarding play is permitted. No such confirmation exists today, and no third-party game is on the site. Any change will be stated in these terms first.</li>
+      <li>We may reset, change or remove demo balances at any time, for example when the demo is updated. You can reset your own demo data on the profile page.</li>
+    </ul>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-fees">
+    <h2 id="tc-fees">4. No fees, no accounts</h2>
+    <p>
+      Using the demo is free. There is nothing to buy, no subscription and no account. We never ask for passwords,
+      payment details or identity documents. The payment detail field in the redeem preview is a demo field; only a
+      masked copy is kept in your own browser.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-age">
+    <h2 id="tc-age">5. Age</h2>
+    <p>Playqora is intended for people aged 18 and over. If you are under 18, please do not use the site.</p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-use">
+    <h2 id="tc-use">6. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>use bots, scripts or other automated means to load pages, press buttons or create demo activity;</li>
+      <li>attempt to interfere with, overload, probe or gain unauthorised access to the site or its hosting;</li>
+      <li>copy, scrape or republish the site's content except as allowed by law;</li>
+      <li>use the site for anything unlawful or to harm others.</li>
+    </ul>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-ip">
+    <h2 id="tc-ip">7. Intellectual property</h2>
+    <p>
+      The Playqora name, design, text and code belong to the operator. The sample game titles and descriptions are
+      placeholders created for this demo. If licensed third-party games are added in future, they remain the property
+      of their owners and are provided under those owners' licences, which will be stated on the site.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-warranty">
+    <h2 id="tc-warranty">8. No warranties</h2>
+    <p>
+      The site is provided "as is" and "as available", without warranties of any kind, whether express or implied,
+      including that it will be uninterrupted, error-free or suitable for any purpose.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-liability">
+    <h2 id="tc-liability">9. Limitation of liability</h2>
+    <p>
+      To the extent permitted by applicable law, the operator is not liable for any loss or damage arising from the
+      use of, or inability to use, this demo site, including any loss of demo coins or demo data. Nothing in these
+      terms limits liability that cannot be limited under the laws of India.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-grievance">
+    <h2 id="tc-grievance">10. Grievances</h2>
+    <p>
+      If you believe something on this site is wrong, misleading or unlawful, email
+      <strong>{{ operator }}</strong> at <a [href]="'mailto:' + email">{{ email }}</a> with "Grievance" in the
+      subject line. We acknowledge complaints and work to resolve them within the time required by applicable Indian
+      law.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-law">
+    <h2 id="tc-law">11. Governing law</h2>
+    <p>
+      These terms are governed by the laws of India. Any dispute is subject to the jurisdiction of the courts at
+      Gurugram, Haryana, India.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="tc-changes">
+    <h2 id="tc-changes">12. Changes</h2>
+    <p>
+      We may update these terms. The date at the top shows the current version. These terms, the
+      <a routerLink="/privacy">Privacy Policy</a> and the <a routerLink="/about">About page</a> will be updated before
+      any third-party games, advertising or real rewards are introduced.
+    </p>
+    <p class="updated text-muted">Last updated {{ updated }}. Questions: <a [href]="'mailto:' + email">{{ email }}</a>.</p>
+  </section>
+</div>

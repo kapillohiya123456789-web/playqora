@@ -1,0 +1,114 @@
+<div class="container info fade-up">
+  <div class="page-header">
+    <h1>Privacy <span class="text-gradient">Policy</span></h1>
+    <p>What Playqora does and does not do with information. Last updated {{ updated }}.</p>
+  </div>
+
+  <section class="card info-card" aria-labelledby="pp-who">
+    <h2 id="pp-who">Who we are</h2>
+    <p>
+      This website, <a [href]="siteUrl">{{ siteUrl }}</a>, is operated by <strong>{{ operator }}</strong>,
+      {{ city }}. For anything about this policy, email <a [href]="'mailto:' + email">{{ email }}</a>.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-summary">
+    <h2 id="pp-summary">Summary</h2>
+    <ul>
+      <li>Playqora has <strong>no accounts and no sign-up</strong>, and does not require your name, email, phone number or payment details. The only input field is in the redeem preview, where a demo payment detail is kept in masked form in your own browser (see below).</li>
+      <li>Playqora <strong>does not set cookies</strong> and does not use analytics, advertising or tracking scripts.</li>
+      <li>Your demo progress is stored <strong>only in your own browser</strong> and is never sent to us.</li>
+      <li>Our hosting provider processes the technical data needed to deliver the site, such as your IP address in server logs.</li>
+      <li>If you email us, we receive what you send and use it only to reply.</li>
+    </ul>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-browser">
+    <h2 id="pp-browser">Information stored in your browser</h2>
+    <p>
+      To remember your demo progress between visits, Playqora saves a few values in your browser's local storage.
+      They stay on your device. They are not transmitted to Playqora or to anyone else. The keys all start with
+      <strong>{{ storagePrefix }}</strong> and hold:
+    </p>
+    <ul>
+      <li>Your device profile: an optional nickname and avatar you may choose, demo coins, XP and the number of demo games played.</li>
+      <li>Your demo coin history and which demo games you played on this device.</li>
+      <li>Which sample surveys you completed. The answers themselves are not kept.</li>
+      <li>Any demo redeem requests you made in the redeem preview, with the payment detail you typed kept only in masked form (for example 98******10). The full number or address is never stored.</li>
+    </ul>
+    <p>
+      You can delete all of it at any time with the <strong>Reset demo data</strong> button on the
+      <a routerLink="/profile">profile page</a>, or by clearing site data in your browser. If you choose a nickname,
+      please do not use your real full name; it is not needed and it stays on your device either way.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-hosting">
+    <h2 id="pp-hosting">Hosting and server logs</h2>
+    <p>
+      Playqora is hosted by Netlify, Inc. When you open a page, Netlify's servers receive the technical data any web
+      server receives, such as your IP address, the page requested, the time, and your browser type, and may keep it
+      in server logs for security and operations. Netlify also adds a small "Powered by Netlify" badge script to pages
+      on its free plan. Netlify's own handling of this data is described in the
+      <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify Privacy Policy</a>.
+      We do not receive or look up individual visitors' details from Netlify.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-email">
+    <h2 id="pp-email">If you email us</h2>
+    <p>
+      We receive your email address, your message and anything you attach. We use them only to answer you and to
+      deal with the matter you raised, and we keep them only as long as that takes. We do not add you to any list.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-children">
+    <h2 id="pp-children">Children</h2>
+    <p>
+      Playqora is intended for people aged 18 and over. Playqora does not collect personal information from any
+      visitor, and we do not knowingly accept information from children. If you believe a child has sent us personal
+      information by email, contact us and we will delete it.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-third">
+    <h2 id="pp-third">Third-party games, advertising and rewards</h2>
+    <p>
+      Today there are none. The games shown are sample cards that do not load any third-party content, and no
+      advertising, survey or payment partner is connected. If Playqora adds licensed third-party games, advertising,
+      surveys or real rewards in future, those partners may set their own cookies and process data under their own
+      policies. <strong>Before that happens, this policy will be updated</strong> to name the partners and explain
+      what they collect, and the change will be visible on this page.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-rights">
+    <h2 id="pp-rights">Your questions and requests</h2>
+    <p>
+      Because Playqora does not collect personal data today, there is normally nothing for us to access, correct or
+      delete apart from emails you have sent us. You may still ask us at any time what information, if any, we hold
+      about you, and ask for it to be corrected or deleted. Write to <a [href]="'mailto:' + email">{{ email }}</a>.
+      Requests are handled under the laws of India that apply to this site.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-grievance">
+    <h2 id="pp-grievance">Grievance contact</h2>
+    <p>
+      For complaints about this website or about how information is handled, contact
+      <strong>{{ operator }}</strong> at <a [href]="'mailto:' + email">{{ email }}</a> with "Grievance" in the
+      subject line. We acknowledge complaints and work to resolve them within the time required by applicable Indian
+      law.
+    </p>
+  </section>
+
+  <section class="card info-card" aria-labelledby="pp-changes">
+    <h2 id="pp-changes">Changes to this policy</h2>
+    <p>
+      When this policy changes, the date at the top changes with it. Material changes, such as adding third-party
+      games or advertising, will also be announced on the <a routerLink="/about">About page</a>.
+    </p>
+    <p class="updated text-muted">Last updated {{ updated }}. See also the <a routerLink="/terms">Terms &amp; Conditions</a>.</p>
+  </section>
+</div>

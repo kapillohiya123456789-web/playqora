@@ -1,0 +1,34 @@
+<div class="container info fade-up">
+  <div class="page-header">
+    <h1>Contact <span class="text-gradient">Playqora</span></h1>
+    <p>Playqora is run by one person. Email is the only contact channel, and every message is read.</p>
+  </div>
+
+  <section class="card info-card" aria-labelledby="contact-email">
+    <h2 id="contact-email">Email</h2>
+    <p>
+      <a [href]="'mailto:' + email" class="contact-link">{{ email }}</a>
+    </p>
+    <p>Messages in English or Hindi are welcome. We try to reply within a few days.</p>
+    <dl>
+      <dt>Operator</dt><dd>{{ operator }}</dd>
+      <dt>Location</dt><dd>{{ city }}</dd>
+      <dt>Phone</dt><dd>No phone line. Please use email.</dd>
+    </dl>
+  </section>
+
+  <section class="card info-card" aria-labelledby="contact-topics">
+    <h2 id="contact-topics">What you can contact us about</h2>
+    <ul>
+      <li><strong>Partnerships and licensing:</strong> game providers, survey networks and other business enquiries.</li>
+      <li><strong>Privacy:</strong> questions or requests about information, as described in the <a routerLink="/privacy">Privacy Policy</a>.</li>
+      <li><strong>Grievances and complaints:</strong> anything on the site you believe is wrong, misleading or unlawful. Use the same email address and put "Grievance" in the subject line.</li>
+      <li><strong>Bugs and feedback:</strong> anything that looks broken or unclear.</li>
+    </ul>
+    <p>
+      Playqora has no user accounts, so there is nothing to recover, verify or unlock by email. Please do not send
+      passwords, payment details or identity documents.
+    </p>
+    <p class="updated text-muted">Last updated {{ updated }}.</p>
+  </section>
+</div>

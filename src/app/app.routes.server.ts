@@ -11,7 +11,7 @@ export const CSP_REPORT_ONLY =
   "default-src 'self'; script-src 'self' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI=' 'sha256-OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 
 /** The fixed pages, built once as static HTML at build time. */
-const STATIC_PAGES = ['', 'games', 'surveys', 'redeem', 'rewards', 'leaderboard', 'profile'];
+const STATIC_PAGES = ['', 'games', 'surveys', 'redeem', 'rewards', 'leaderboard', 'profile', 'about', 'contact', 'privacy', 'terms'];
 
 export const serverRoutes: ServerRoute[] = [
   // Survey pages have an id in the address, so list the ids to prerender.

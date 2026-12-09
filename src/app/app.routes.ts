@@ -43,6 +43,27 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/survey-detail/survey-detail').then((m) => m.SurveyDetail),
     title: 'Survey | Playqora',
   },
+  // Information pages: who runs the site, how to reach them, and the legal texts.
+  {
+    path: 'about',
+    loadComponent: () => import('./pages/about/about').then((m) => m.About),
+    title: 'About | Playqora',
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+    title: 'Contact | Playqora',
+  },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
+    title: 'Privacy Policy | Playqora',
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./pages/terms/terms').then((m) => m.Terms),
+    title: 'Terms & Conditions | Playqora',
+  },
   // Any unknown address shows the "Page not found" page (HTTP 404 on the server).
   {
     path: '**',

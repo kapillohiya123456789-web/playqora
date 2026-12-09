@@ -47,11 +47,20 @@ ul a:hover {
   color: var(--neon-cyan);
 }
 
+.footer-bottom a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom a:hover { color: var(--neon-cyan); }
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.5rem 1.5rem;
   padding: 1.25rem;
   border-top: 1px solid var(--border);
   font-size: 0.85rem;
