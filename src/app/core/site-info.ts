@@ -4,6 +4,9 @@
  */
 export const SITE_NAME = 'Playqora';
 export const SITE_URL = 'https://playqora.netlify.app';
+/** Site-wide description, used when a page has no description of its own. Same text as in src/index.html. */
+export const SITE_DESCRIPTION =
+  'Playqora is a gaming and rewards platform in demo preview. Sample games, surveys and coins show how the site will work.';
 export const OPERATOR_NAME = 'Kapil Kumar';
 export const OPERATOR_CITY = 'Gurugram, India';
 export const CONTACT_EMAIL = 'Kapillohiya123456789@gmail.com';

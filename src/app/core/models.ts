@@ -30,7 +30,7 @@ export interface Game {
 /** The type of reward a player can redeem coins for. */
 export type RewardCategory = 'Gift Card' | 'In-Game' | 'Merch' | 'Boost';
 
-/** One item in the rewards shop. */
+/** One concept-preview reward item (cosmetic or boost, no monetary value, not functional in the demo). */
 export interface Reward {
   id: string;
   title: string;

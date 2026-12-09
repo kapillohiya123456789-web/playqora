@@ -5,6 +5,7 @@ import { Header } from './layout/header/header';
 import { Footer } from './layout/footer/footer';
 import { NotificationService } from './core/notification.service';
 import { DemoStorage } from './core/demo-storage.service';
+import { SeoService } from './core/seo.service';
 
 /**
  * Root component. It draws the page "shell":
@@ -24,6 +25,9 @@ export class App {
     // When a link scrolls to a section (e.g. /#how-it-works), leave room for the
     // sticky 68px header so the section heading is not hidden under it.
     inject(ViewportScroller).setOffset([0, 68]);
+
+    // Keep the per-page description, canonical address and og:url tags current.
+    inject(SeoService);
 
     // Bring back the visitor's saved demo progress. This runs in the browser only,
     // after the first render and once the app is stable (first page loaded and

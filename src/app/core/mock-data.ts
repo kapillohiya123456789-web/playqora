@@ -48,11 +48,11 @@ export const MOCK_GAMES: Game[] = [
     featured: true,
   },
   {
-    id: 'royal-poker',
-    title: 'Royal Poker',
+    id: 'memory-match',
+    title: 'Memory Match',
     category: 'Cards',
-    description: 'Bluff, bet and read your opponents in fast-paced free-to-play poker tables.',
-    icon: '🃏',
+    description: 'Flip the cards and find every matching pair before the timer runs out.',
+    icon: '🎴',
     gradient: 'linear-gradient(135deg, #ef4444 0%, #a855f7 100%)',
     coinsPerPlay: 30,
     featured: false,
@@ -129,25 +129,13 @@ export const MOCK_GAMES: Game[] = [
   },
 ];
 
+/**
+ * Concept-preview reward items with no monetary value. They are in-game
+ * cosmetics and boosts only: nothing here is a gift card, voucher, product or
+ * anything that could be shipped or paid out, and none of them is functional
+ * in the demo (redeeming records a demo transaction and nothing else).
+ */
 export const MOCK_REWARDS: Reward[] = [
-  {
-    id: 'amazon-5',
-    title: '$5 Amazon Gift Card',
-    description: 'Digital code delivered to your email within 24 hours.',
-    icon: '🎁',
-    category: 'Gift Card',
-    cost: 5000,
-    stock: null,
-  },
-  {
-    id: 'steam-10',
-    title: '$10 Steam Wallet',
-    description: 'Top up your Steam wallet and grab the next big sale.',
-    icon: '🎮',
-    category: 'Gift Card',
-    cost: 9500,
-    stock: null,
-  },
   {
     id: 'xp-boost',
     title: '2x XP Boost (24h)',
@@ -182,24 +170,6 @@ export const MOCK_REWARDS: Reward[] = [
     icon: '🖼️',
     category: 'In-Game',
     cost: 2500,
-    stock: null,
-  },
-  {
-    id: 'hoodie',
-    title: 'Playqora Hoodie',
-    description: 'Premium black hoodie with the glowing Playqora logo. Free shipping.',
-    icon: '🧥',
-    category: 'Merch',
-    cost: 18000,
-    stock: null,
-  },
-  {
-    id: 'mousepad',
-    title: 'XL Gaming Mousepad',
-    description: 'Desk-sized mousepad with the Playqora neon grid design.',
-    icon: '🖱️',
-    category: 'Merch',
-    cost: 7000,
     stock: null,
   },
 ];
@@ -280,16 +250,16 @@ export const MOCK_SURVEYS: Survey[] = [
   },
   {
     id: 's3',
-    title: 'Rewards feedback',
-    description: 'Rate the rewards shop and tell us what you would like to see.',
-    icon: '🎁',
+    title: 'Demo feedback',
+    description: 'Tell us what you think of the demo so far and what we should build next.',
+    icon: '💬',
     minutes: 2,
     questions: [
-      { id: 'q1', text: 'How happy are you with the rewards on offer?', options: ['Very happy', 'Happy', 'Neutral', 'Not happy'] },
-      { id: 'q2', text: 'Which reward type would you redeem first?', options: ['Gift Card', 'In-Game', 'Merch', 'Boost'] },
-      { id: 'q3', text: 'Are the coin prices fair?', options: ['Too cheap', 'Fair', 'A bit expensive', 'Far too expensive'] },
-      { id: 'q4', text: 'How easy was it to find a reward you wanted?', options: ['Very easy', 'Easy', 'Hard', 'Very hard'] },
-      { id: 'q5', text: 'Would you recommend the rewards shop to a friend?', options: ['Definitely', 'Probably', 'Not sure', 'No'] },
+      { id: 'q1', text: 'How clear is it that Playqora is a demo with no real payouts?', options: ['Very clear', 'Clear', 'Somewhat clear', 'Not clear'] },
+      { id: 'q2', text: 'Which part of the demo would you like us to build out first?', options: ['Real games', 'Surveys', 'Leaderboard', 'Profile'] },
+      { id: 'q3', text: 'How easy was the site to use on your device?', options: ['Very easy', 'Easy', 'Hard', 'Very hard'] },
+      { id: 'q4', text: 'How quickly did the pages load for you?', options: ['Instantly', 'Fast enough', 'A bit slow', 'Very slow'] },
+      { id: 'q5', text: 'Would you come back when real games are added?', options: ['Definitely', 'Probably', 'Not sure', 'No'] },
     ],
   },
   {

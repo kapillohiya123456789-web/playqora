@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { Reward, RewardTier } from './models';
 import { MOCK_REWARDS, MOCK_TIERS } from './mock-data';
 
-/** Holds the rewards shop items and the membership tiers. */
+/** Holds the concept-preview reward items and the membership tiers. */
 @Injectable({ providedIn: 'root' })
 export class RewardService {
   readonly rewards = signal<Reward[]>(MOCK_REWARDS);
