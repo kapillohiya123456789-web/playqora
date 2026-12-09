@@ -44,3 +44,9 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Content Security Policy in REPORT-ONLY mode: the browser only logs what the
+    # policy would block, nothing is blocked. The five sha256 values are the
+    # fingerprints of the inline scripts Angular SSR writes into every page;
+    # scripts/csp-check.mjs verifies them after every build. This copy must stay
+    # identical to CSP_REPORT_ONLY in src/app/app.routes.server.ts (also checked).
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-VM2mZqyEQZoLzoTrp5EigFvzQ0+f1wSeBuoOn95WHCg=' 'sha256-8sGKvDKC8crv9OBcqEMvqrNDWlm1/80h7NJpJzqOnLI=' 'sha256-OV/l7JOaCNwErTJeHnGmUPQXMbbI2DFtp1xGJbOPQik=' 'sha256-WAFInstuijDmkdZL9gTCFeDmZQw9HbGd+IA1OUdNqjo=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
