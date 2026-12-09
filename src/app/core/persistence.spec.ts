@@ -3,7 +3,7 @@ import { DEMO_STORAGE_PREFIX, DemoStorage } from './demo-storage.service';
 import { PlayerService } from './player.service';
 import { SurveyService } from './survey.service';
 import { PAYMENT_METHODS, RedeemService } from './redeem.service';
-import { MOCK_CURRENT_PLAYER, MOCK_GAMES, MOCK_REDEEM_REQUESTS, MOCK_TRANSACTIONS } from './mock-data';
+import { DEFAULT_PLAYER, MOCK_GAMES } from './mock-data';
 
 /**
  * Starts the app services from scratch, the way a page refresh does, and
@@ -20,6 +20,12 @@ function boot() {
   return { storage, player, surveys, redeem };
 }
 
+/** Plays the first demo game `times` times, the only way to get demo coins. */
+function earn(player: PlayerService, times: number): number {
+  for (let i = 0; i < times; i++) player.playGame(MOCK_GAMES[0]);
+  return MOCK_GAMES[0].coinsPerPlay * times;
+}
+
 describe('Demo progress persistence', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => {
@@ -27,22 +33,35 @@ describe('Demo progress persistence', () => {
     vi.restoreAllMocks();
   });
 
+  it('starts every visitor from zero with no history', () => {
+    const { player, redeem, surveys } = boot();
+    expect(player.player()).toEqual(DEFAULT_PLAYER);
+    expect(player.player().coins).toBe(0);
+    expect(player.transactions()).toEqual([]);
+    expect(player.activity()).toEqual([]);
+    expect(redeem.requests()).toEqual([]);
+    expect(surveys.completedIds()).toEqual([]);
+  });
+
   it('saves progress and restores it after a refresh', () => {
     const first = boot();
-    const game = MOCK_GAMES[0];
-    first.player.playGame(game);
+    const earned = earn(first.player, 3);
     first.surveys.complete('s1');
+    first.player.setProfile('Tester', '🦊');
     first.redeem.submit(PAYMENT_METHODS[1], 100, 'tester@upi');
     TestBed.tick();
 
     const coins = first.player.player().coins;
     const historyLength = first.player.transactions().length;
-    expect(coins).toBe(MOCK_CURRENT_PLAYER.coins + game.coinsPerPlay - 100);
+    expect(coins).toBe(earned - 100);
     expect(localStorage.getItem(DEMO_STORAGE_PREFIX + 'player')).toContain(`"coins":${coins}`);
 
     // Fresh services + the same localStorage = what happens on F5.
     const second = boot();
     expect(second.player.player().coins).toBe(coins);
+    expect(second.player.player().nickname).toBe('Tester');
+    expect(second.player.player().gamesPlayed).toBe(3);
+    expect(second.player.activity()).toEqual([expect.objectContaining({ gameId: MOCK_GAMES[0].id, plays: 3, coinsEarned: earned })]);
     expect(second.player.transactions().length).toBe(historyLength);
     expect(second.player.transactions()[0].title).toContain('Redeem request');
     expect(second.surveys.isCompleted('s1')).toBe(true);
@@ -50,9 +69,10 @@ describe('Demo progress persistence', () => {
     expect(second.redeem.requests()[0].status).toBe('Pending');
   });
 
-  it('ignores invalid or tampered saved data and keeps the sample data', () => {
-    localStorage.setItem(DEMO_STORAGE_PREFIX + 'player', JSON.stringify({ ...MOCK_CURRENT_PLAYER, coins: 'lots' }));
+  it('ignores invalid or tampered saved data and starts from zero', () => {
+    localStorage.setItem(DEMO_STORAGE_PREFIX + 'player', JSON.stringify({ ...DEFAULT_PLAYER, coins: 'lots' }));
     localStorage.setItem(DEMO_STORAGE_PREFIX + 'transactions', '[{"id":1}]');
+    localStorage.setItem(DEMO_STORAGE_PREFIX + 'activity', '[{"gameId":"x","plays":-1}]');
     localStorage.setItem(DEMO_STORAGE_PREFIX + 'completedSurveys', '"s1"');
     // An unmasked destination must never be accepted from storage.
     localStorage.setItem(
@@ -62,10 +82,29 @@ describe('Demo progress persistence', () => {
 
     const { player, surveys, redeem } = boot();
 
-    expect(player.player()).toEqual(MOCK_CURRENT_PLAYER);
-    expect(player.transactions()).toEqual(MOCK_TRANSACTIONS);
+    expect(player.player()).toEqual(DEFAULT_PLAYER);
+    expect(player.transactions()).toEqual([]);
+    expect(player.activity()).toEqual([]);
     expect(surveys.completedIds()).toEqual([]);
-    expect(redeem.requests()).toEqual(MOCK_REDEEM_REQUESTS);
+    expect(redeem.requests()).toEqual([]);
+  });
+
+  it('ignores the old v1 sample profile left behind by earlier versions', () => {
+    localStorage.setItem(
+      'playqora.demo.v1.player',
+      JSON.stringify({ id: 'me', username: 'OldName', avatar: '🦊', country: 'IN', xp: 4320, coins: 3250, gamesPlayed: 187, wins: 94, weeklyScore: 8420, allTimeScore: 61200, joinedAt: '2025-02-11' }),
+    );
+    const { player } = boot();
+    expect(player.player()).toEqual(DEFAULT_PLAYER);
+    expect(DEMO_STORAGE_PREFIX).toBe('playqora.demo.v2.');
+  });
+
+  it('rejects a saved nickname that is too long or an avatar outside the list', () => {
+    localStorage.setItem(DEMO_STORAGE_PREFIX + 'player', JSON.stringify({ ...DEFAULT_PLAYER, nickname: 'x'.repeat(21) }));
+    expect(boot().player.player()).toEqual(DEFAULT_PLAYER);
+
+    localStorage.setItem(DEMO_STORAGE_PREFIX + 'player', JSON.stringify({ ...DEFAULT_PLAYER, avatar: '<img>' }));
+    expect(boot().player.player()).toEqual(DEFAULT_PLAYER);
   });
 
   it('keeps working in memory when localStorage is unavailable', () => {
@@ -77,19 +116,19 @@ describe('Demo progress persistence', () => {
     });
 
     const { player, surveys } = boot();
-    const before = player.player().coins;
 
     expect(() => {
       player.playGame(MOCK_GAMES[0]);
       surveys.complete('s2');
       TestBed.tick();
     }).not.toThrow();
-    expect(player.player().coins).toBe(before + MOCK_GAMES[0].coinsPerPlay);
+    expect(player.player().coins).toBe(MOCK_GAMES[0].coinsPerPlay);
     expect(surveys.isCompleted('s2')).toBe(true);
   });
 
   it('never stores the full payment destination', () => {
-    const { redeem } = boot();
+    const { player, redeem } = boot();
+    earn(player, 3);
     redeem.submit(PAYMENT_METHODS[0], 100, '9876543210');
     TestBed.tick();
 
@@ -98,23 +137,25 @@ describe('Demo progress persistence', () => {
     expect(raw).toContain('98******10');
   });
 
-  it('resetAll restores the original sample data everywhere, also after a refresh', () => {
+  it('resetAll clears everything on this device, also after a refresh', () => {
     const session = boot();
-    session.player.playGame(MOCK_GAMES[0]);
+    earn(session.player, 3);
     session.surveys.complete('s2');
+    session.player.setProfile('Tester', '🦊');
     session.redeem.submit(PAYMENT_METHODS[2], 100, 'tester@example.com');
     TestBed.tick();
 
     session.storage.resetAll();
     TestBed.tick();
 
-    expect(session.player.player()).toEqual(MOCK_CURRENT_PLAYER);
-    expect(session.player.transactions()).toEqual(MOCK_TRANSACTIONS);
+    expect(session.player.player()).toEqual(DEFAULT_PLAYER);
+    expect(session.player.transactions()).toEqual([]);
+    expect(session.player.activity()).toEqual([]);
     expect(session.surveys.completedIds()).toEqual([]);
-    expect(session.redeem.requests()).toEqual(MOCK_REDEEM_REQUESTS);
+    expect(session.redeem.requests()).toEqual([]);
 
     const afterRefresh = boot();
-    expect(afterRefresh.player.player().coins).toBe(MOCK_CURRENT_PLAYER.coins);
+    expect(afterRefresh.player.player()).toEqual(DEFAULT_PLAYER);
     expect(afterRefresh.surveys.completedIds()).toEqual([]);
   });
 

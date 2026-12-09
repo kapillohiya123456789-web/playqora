@@ -1,6 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { RedeemMethod, RedeemRequest } from './models';
-import { MOCK_REDEEM_REQUESTS } from './mock-data';
 import { PlayerService } from './player.service';
 import { NotificationService } from './notification.service';
 import { DemoStorage, isNonNegativeNumber, isRecord, isString } from './demo-storage.service';
@@ -24,12 +23,16 @@ export interface PaymentMethod {
 export const MIN_REDEEM_POINTS = 100;
 export const REDEEM_AMOUNTS = [100, 500, 1000];
 
-/** What each request status means, shown next to the history. */
+/**
+ * What each request status means, shown next to the history.
+ * In the demo every request stays Pending: nobody reviews it and no payment
+ * provider is connected, so the other three statuses never occur.
+ */
 export const REDEEM_STATUS_HELP: Record<RedeemRequest['status'], string> = {
-  Pending: 'Waiting for review.',
-  Approved: 'Checked and queued for payment.',
-  Rejected: 'Could not be paid. Points are returned.',
-  Paid: 'Payment sent to your account.',
+  Pending: 'Waiting for review. In the demo every request stays here, because nothing is reviewed or paid.',
+  Approved: 'Would mean: checked and queued for payment. Not used in the demo.',
+  Rejected: 'Would mean: could not be paid and the points are returned. Not used in the demo.',
+  Paid: 'Would mean: payment sent. Not used in the demo; no real payment has ever been made.',
 };
 
 export const PAYMENT_METHODS: PaymentMethod[] = [
@@ -111,6 +114,7 @@ function isRedeemRequestList(value: unknown): value is RedeemRequest[] {
  * Handles point redemption requests.
  * DEMO: no payment provider is connected. Requests are kept in this browser
  * only (with a masked destination), stay "Pending" and no real money is transferred.
+ * The history starts empty: there are no sample requests and no sample payments.
  */
 @Injectable({ providedIn: 'root' })
 export class RedeemService {
@@ -119,10 +123,10 @@ export class RedeemService {
   private readonly storage = inject(DemoStorage);
 
   readonly methods = PAYMENT_METHODS;
-  readonly requests = signal<RedeemRequest[]>(MOCK_REDEEM_REQUESTS);
+  readonly requests = signal<RedeemRequest[]>([]);
 
   constructor() {
-    this.storage.persist('redeemRequests', this.requests, isRedeemRequestList, () => MOCK_REDEEM_REQUESTS);
+    this.storage.persist('redeemRequests', this.requests, isRedeemRequestList, () => []);
   }
 
   /** Money value of a number of points for the given method, e.g. "₹50.00". */

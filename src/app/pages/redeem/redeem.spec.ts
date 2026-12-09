@@ -3,6 +3,12 @@ import { provideRouter } from '@angular/router';
 import { Redeem } from './redeem';
 import { PlayerService } from '../../core/player.service';
 import { RedeemService, maskDestination } from '../../core/redeem.service';
+import { MOCK_GAMES } from '../../core/mock-data';
+
+/** Visitors start with 0 coins; the only way to get demo coins is to play. */
+function earn(playerService: PlayerService, times: number): void {
+  for (let i = 0; i < times; i++) playerService.playGame(MOCK_GAMES[0]);
+}
 
 describe('Redeem', () => {
   beforeEach(async () => {
@@ -18,8 +24,10 @@ describe('Redeem', () => {
     const component = fixture.componentInstance;
     const playerService = TestBed.inject(PlayerService);
     const redeemService = TestBed.inject(RedeemService);
+    earn(playerService, 15); // 600 demo coins
     const before = playerService.player().coins;
     const historyBefore = redeemService.requests().length;
+    expect(historyBefore).toBe(0); // no sample history
 
     component.selectMethod(component.methods[1]); // UPI
     component.selectAmount(500);
@@ -43,6 +51,7 @@ describe('Redeem', () => {
     const fixture = TestBed.createComponent(Redeem);
     const component = fixture.componentInstance;
     const playerService = TestBed.inject(PlayerService);
+    earn(playerService, 3);
     const before = playerService.player().coins;
 
     component.selectMethod(component.methods[0]); // Paytm
@@ -59,7 +68,10 @@ describe('Redeem', () => {
   it('should show the cash value of the balance and the rate for the selected method', () => {
     const fixture = TestBed.createComponent(Redeem);
     const component = fixture.componentInstance;
-    const coins = TestBed.inject(PlayerService).player().coins;
+    const playerService = TestBed.inject(PlayerService);
+    earn(playerService, 25); // 1,000 demo coins, enough for the 1,000-point amount
+    const coins = playerService.player().coins;
+    expect(coins).toBeGreaterThan(0);
 
     component.selectMethod(component.methods[2]); // PayPal
     component.selectAmount(1000);
@@ -79,6 +91,7 @@ describe('Redeem', () => {
     const fixture = TestBed.createComponent(Redeem);
     const component = fixture.componentInstance;
     const redeemService = TestBed.inject(RedeemService);
+    earn(TestBed.inject(PlayerService), 3);
 
     component.selectMethod(component.methods[0]); // Paytm
     component.selectAmount(100);

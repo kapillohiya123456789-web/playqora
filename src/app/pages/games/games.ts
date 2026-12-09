@@ -5,7 +5,8 @@ import { PlayerService } from '../../core/player.service';
 import { Game, GameCategory } from '../../core/models';
 import { GameCard } from '../../shared/game-card/game-card';
 
-type SortOption = 'popular' | 'rating' | 'coins';
+/** Sort orders. "played" uses the play count on this device only; there is no global popularity data. */
+type SortOption = 'name' | 'coins' | 'played';
 
 /** Game catalog with search, category filter and sorting. */
 @Component({
@@ -23,7 +24,7 @@ export class Games {
   // ---- Filter state (signals) ----
   readonly search = signal('');
   readonly selectedCategory = signal<GameCategory | 'All'>('All');
-  readonly sortBy = signal<SortOption>('popular');
+  readonly sortBy = signal<SortOption>('name');
 
   /**
    * The list shown on screen. It is recalculated automatically
@@ -44,9 +45,11 @@ export class Games {
     });
 
     list = [...list].sort((a, b) => {
-      if (sort === 'rating') return b.rating - a.rating;
-      if (sort === 'coins') return b.coinsPerPlay - a.coinsPerPlay;
-      return b.playersOnline - a.playersOnline; // popular
+      if (sort === 'coins') return b.coinsPerPlay - a.coinsPerPlay || a.title.localeCompare(b.title);
+      if (sort === 'played') {
+        return this.playerService.playsOf(b.id) - this.playerService.playsOf(a.id) || a.title.localeCompare(b.title);
+      }
+      return a.title.localeCompare(b.title); // name
     });
 
     return list;
@@ -59,7 +62,7 @@ export class Games {
   clearFilters(): void {
     this.search.set('');
     this.selectedCategory.set('All');
-    this.sortBy.set('popular');
+    this.sortBy.set('name');
   }
 
   onPlay(game: Game): void {

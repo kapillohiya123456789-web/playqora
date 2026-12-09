@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Game, Player, Reward, Transaction } from './models';
-import { MOCK_CURRENT_PLAYER, MOCK_PLAYERS, MOCK_TRANSACTIONS } from './mock-data';
+import { Game, GameActivity, Player, Reward, Transaction } from './models';
+import { AVATAR_CHOICES, DEFAULT_PLAYER } from './mock-data';
 import { NotificationService } from './notification.service';
 import { RewardService } from './reward.service';
 import { DemoStorage, isFiniteNumber, isNonNegativeNumber, isRecord, isString } from './demo-storage.service';
@@ -8,21 +8,26 @@ import { DemoStorage, isFiniteNumber, isNonNegativeNumber, isRecord, isString } 
 /** XP needed to go up one level. */
 export const XP_PER_LEVEL = 1000;
 
+/** Longest nickname a visitor can choose for the device profile. */
+export const NICKNAME_MAX_LENGTH = 20;
+
+/** Shown when no nickname has been chosen yet. */
+export const GUEST_NAME = 'Guest';
+
 // ---- Checks for data loaded from the browser's storage ----
+const isStringOrNull = (value: unknown): value is string | null => value === null || isString(value);
+
 function isPlayer(value: unknown): value is Player {
   return (
     isRecord(value) &&
-    isString(value['id']) &&
-    isString(value['username']) &&
+    isStringOrNull(value['nickname']) &&
+    (value['nickname'] === null || isValidNickname(value['nickname'])) &&
     isString(value['avatar']) &&
-    isString(value['country']) &&
-    isString(value['joinedAt']) &&
+    AVATAR_CHOICES.includes(value['avatar']) &&
     isNonNegativeNumber(value['xp']) &&
     isNonNegativeNumber(value['coins']) &&
     isNonNegativeNumber(value['gamesPlayed']) &&
-    isNonNegativeNumber(value['wins']) &&
-    isNonNegativeNumber(value['weeklyScore']) &&
-    isNonNegativeNumber(value['allTimeScore'])
+    isStringOrNull(value['firstPlayedAt'])
   );
 }
 
@@ -41,9 +46,38 @@ function isTransactionList(value: unknown): value is Transaction[] {
   );
 }
 
+function isActivityList(value: unknown): value is GameActivity[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (a) =>
+        isRecord(a) &&
+        isString(a['gameId']) &&
+        isNonNegativeNumber(a['plays']) &&
+        isNonNegativeNumber(a['coinsEarned']) &&
+        isString(a['lastPlayedAt']),
+    )
+  );
+}
+
+/** Cleans a nickname the visitor typed: trims it and removes control characters. */
+export function normalizeNickname(value: string): string {
+  return value.replace(/[\u0000-\u001f\u007f]/g, '').trim();
+}
+
+/** A nickname is valid when it is 1 to 20 visible characters. */
+export function isValidNickname(value: string): boolean {
+  const clean = normalizeNickname(value);
+  return clean.length > 0 && clean.length <= NICKNAME_MAX_LENGTH && clean === value;
+}
+
 /**
- * Manages the logged-in player: coins, XP, transactions,
- * and the list of players for the leaderboard.
+ * Manages the visitor's device profile: nickname, avatar, demo coins, XP,
+ * coin history and per-game activity.
+ *
+ * Everything here describes ONE browser. There are no other players, no
+ * accounts and no shared data, so nothing in this service can say anything
+ * about other people.
  */
 @Injectable({ providedIn: 'root' })
 export class PlayerService {
@@ -51,76 +85,95 @@ export class PlayerService {
   private readonly rewardService = inject(RewardService);
   private readonly storage = inject(DemoStorage);
 
-  /** The demo user who is logged in. */
-  readonly player = signal<Player>(MOCK_CURRENT_PLAYER);
+  /** The device profile. Starts from zero for every new visitor. */
+  readonly player = signal<Player>(DEFAULT_PLAYER);
 
-  /** Coin history, newest first. */
-  readonly transactions = signal<Transaction[]>(MOCK_TRANSACTIONS);
+  /** Coin history, newest first. Starts empty. */
+  readonly transactions = signal<Transaction[]>([]);
+
+  /** How often each game was played on this device. Starts empty. */
+  readonly activity = signal<GameActivity[]>([]);
 
   constructor() {
     // Demo progress survives a page refresh: it is kept in this browser only.
-    this.storage.persist('player', this.player, isPlayer, () => MOCK_CURRENT_PLAYER);
-    this.storage.persist('transactions', this.transactions, isTransactionList, () => MOCK_TRANSACTIONS);
+    this.storage.persist('player', this.player, isPlayer, () => DEFAULT_PLAYER);
+    this.storage.persist('transactions', this.transactions, isTransactionList, () => []);
+    this.storage.persist('activity', this.activity, isActivityList, () => []);
   }
 
-  /** Other players (the leaderboard also includes the current player). */
-  readonly otherPlayers = signal<Player[]>(MOCK_PLAYERS);
-
-  // ---- Values calculated from the player's XP ----
+  // ---- Values calculated from the profile ----
+  readonly displayName = computed(() => this.player().nickname ?? GUEST_NAME);
   readonly level = computed(() => Math.floor(this.player().xp / XP_PER_LEVEL) + 1);
   readonly xpIntoLevel = computed(() => this.player().xp % XP_PER_LEVEL);
   readonly levelProgress = computed(() => Math.round((this.xpIntoLevel() / XP_PER_LEVEL) * 100));
-  readonly winRate = computed(() => {
-    const p = this.player();
-    return p.gamesPlayed === 0 ? 0 : Math.round((p.wins / p.gamesPlayed) * 100);
-  });
 
-  /** Everyone on the leaderboard, including you. */
-  readonly allPlayers = computed(() => [...this.otherPlayers(), this.player()]);
-
-  /** Players sorted by weekly score, highest first. */
-  readonly weeklyRanking = computed(() =>
-    [...this.allPlayers()].sort((a, b) => b.weeklyScore - a.weeklyScore),
+  /** Total demo coins earned and spent on this device, from the history. */
+  readonly totalEarned = computed(() =>
+    this.transactions().filter((t) => t.type === 'earn').reduce((sum, t) => sum + t.amount, 0),
+  );
+  readonly totalSpent = computed(() =>
+    this.transactions().filter((t) => t.type === 'redeem').reduce((sum, t) => sum - t.amount, 0),
   );
 
-  /** Players sorted by all-time score, highest first. */
-  readonly allTimeRanking = computed(() =>
-    [...this.allPlayers()].sort((a, b) => b.allTimeScore - a.allTimeScore),
+  /** Per-game activity on this device, most played first. */
+  readonly activityByPlays = computed(() =>
+    [...this.activity()].sort((a, b) => b.plays - a.plays || a.gameId.localeCompare(b.gameId)),
   );
 
-  /** Your position (1-based) in the weekly ranking. */
-  readonly weeklyRank = computed(
-    () => this.weeklyRanking().findIndex((p) => p.id === this.player().id) + 1,
-  );
+  /** How many demo sessions of one game were started on this device. */
+  playsOf(gameId: string): number {
+    return this.activity().find((a) => a.gameId === gameId)?.plays ?? 0;
+  }
 
   /**
-   * Simulates one play session: adds coins, XP and a score, and records it.
-   * In a real app this would happen after the game reports a result.
+   * Records one demo play session: adds demo coins and XP and updates the
+   * history and per-game activity. Nothing is simulated beyond that: there is
+   * no random "win", because no game result exists to report.
    */
   playGame(game: Game): void {
     const xpGained = game.coinsPerPlay * 2;
-    const scoreGained = game.coinsPerPlay * 10;
-    // Pretend the player wins about half of the time.
-    const won = Math.random() > 0.5;
+    const now = new Date().toISOString();
 
     this.player.update((p) => ({
       ...p,
       coins: p.coins + game.coinsPerPlay,
       xp: p.xp + xpGained,
       gamesPlayed: p.gamesPlayed + 1,
-      wins: won ? p.wins + 1 : p.wins,
-      weeklyScore: p.weeklyScore + scoreGained,
-      allTimeScore: p.allTimeScore + scoreGained,
+      firstPlayedAt: p.firstPlayedAt ?? now,
     }));
 
+    this.activity.update((list) => {
+      const existing = list.find((a) => a.gameId === game.id);
+      if (!existing) {
+        return [...list, { gameId: game.id, plays: 1, coinsEarned: game.coinsPerPlay, lastPlayedAt: now }];
+      }
+      return list.map((a) =>
+        a.gameId === game.id
+          ? { ...a, plays: a.plays + 1, coinsEarned: a.coinsEarned + game.coinsPerPlay, lastPlayedAt: now }
+          : a,
+      );
+    });
+
     this.addTransaction('earn', `Played ${game.title}`, game.coinsPerPlay);
-    this.notifications.show(
-      `${won ? '🏆 You won' : '🎮 Nice try in'} ${game.title}! +${game.coinsPerPlay} coins, +${xpGained} XP`,
-    );
+    this.notifications.show(`🎮 Demo session in ${game.title} finished. +${game.coinsPerPlay} demo coins, +${xpGained} XP`);
   }
 
   /**
-   * Tries to buy a reward. Returns `true` on success.
+   * Saves the nickname and avatar chosen for this device. Returns `false`
+   * (and changes nothing) when the nickname or avatar is not acceptable.
+   * This is a device profile only; no account is created anywhere.
+   */
+  setProfile(nickname: string, avatar: string): boolean {
+    const clean = normalizeNickname(nickname);
+    const validName = clean === '' || isValidNickname(clean);
+    if (!validName || !AVATAR_CHOICES.includes(avatar)) return false;
+
+    this.player.update((p) => ({ ...p, nickname: clean === '' ? null : clean, avatar }));
+    return true;
+  }
+
+  /**
+   * Tries to spend coins on a reward. Returns `true` on success.
    * Shows a friendly message either way.
    */
   redeemReward(reward: Reward): boolean {
@@ -147,7 +200,7 @@ export class PlayerService {
   /** Adds a new entry to the top of the transaction list. */
   private addTransaction(type: Transaction['type'], title: string, amount: number): void {
     const entry: Transaction = {
-      id: `t${Date.now()}`,
+      id: `t${Date.now()}-${this.transactions().length}`,
       type,
       title,
       amount,

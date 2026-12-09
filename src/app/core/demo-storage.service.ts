@@ -3,10 +3,12 @@ import { isPlatformBrowser } from '@angular/common';
 
 /**
  * Every key this app writes to localStorage starts with this prefix.
- * The "v1" is the shape version: bump it if the saved data format ever
+ * The "v2" is the shape version: bump it if the saved data format ever
  * changes, and old data is simply ignored instead of breaking the app.
+ * v1 held the old sample profile (a fictional player with a 3,250-coin
+ * starting balance); v2 starts every visitor from zero, so v1 data is ignored.
  */
-export const DEMO_STORAGE_PREFIX = 'playqora.demo.v1.';
+export const DEMO_STORAGE_PREFIX = 'playqora.demo.v2.';
 
 // ---- Small reusable checks for validating saved data ----
 export const isString = (value: unknown): value is string => typeof value === 'string';

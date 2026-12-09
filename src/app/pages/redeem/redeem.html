@@ -1,7 +1,7 @@
 <div class="container fade-up">
   <div class="page-header">
     <h1>Redeem <span class="text-gradient">points</span></h1>
-    <p>Turn the points you earned into money through Paytm, UPI or PayPal.</p>
+    <p>A preview of how demo points could one day be redeemed through Paytm, UPI or PayPal. Nothing is paid out.</p>
   </div>
 
   <!-- Demo notice -->
@@ -15,7 +15,7 @@
       <!-- Balance -->
       <div class="card balance">
         <div>
-          <span class="text-muted">Available points</span>
+          <span class="text-muted">Available demo points</span>
           <span class="balance-points"><app-coin-icon class="coin-icon" /> {{ player().coins | number }}</span>
         </div>
         <div>
@@ -165,7 +165,7 @@
           >{{ request.status }}</span>
         </div>
       } @empty {
-        <p class="text-muted">No requests yet.</p>
+        <p class="text-muted">No requests yet. Only requests made in this browser appear here; there is no sample history.</p>
       }
       <dl class="status-help">
         @for (entry of statusHelp; track entry[0]) {

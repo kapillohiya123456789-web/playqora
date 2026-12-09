@@ -1,63 +1,46 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PlayerService } from '../../core/player.service';
-import { Player } from '../../core/models';
-import { CoinIcon } from '../../shared/coin-icon/coin-icon';
+import { GameService } from '../../core/game.service';
 
-type Period = 'weekly' | 'alltime';
+/** One row of the device-activity table. */
+interface ActivityRow {
+  gameId: string;
+  title: string;
+  icon: string;
+  plays: number;
+  coinsEarned: number;
+  lastPlayedAt: string;
+}
 
-/** Ranked list of players with weekly and all-time tabs. */
+/**
+ * Leaderboard page. Playqora has no player accounts, so there is no ranking
+ * to show. The page says so and lists only the visitor's own activity on
+ * this device, which is the one thing the browser genuinely knows.
+ */
 @Component({
   selector: 'app-leaderboard',
-  imports: [DecimalPipe, RouterLink, CoinIcon],
+  imports: [DatePipe, DecimalPipe, RouterLink],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.css',
 })
 export class Leaderboard {
   private readonly playerService = inject(PlayerService);
+  private readonly gameService = inject(GameService);
 
-  readonly period = signal<Period>('weekly');
-  readonly me = this.playerService.player;
-
-  /** The ranking for the selected tab. */
-  readonly ranking = computed(() =>
-    this.period() === 'weekly'
-      ? this.playerService.weeklyRanking()
-      : this.playerService.allTimeRanking(),
+  /** Per-game activity on this device, most played first. */
+  readonly rows = computed<ActivityRow[]>(() =>
+    this.playerService.activityByPlays().map((a) => {
+      const game = this.gameService.getById(a.gameId);
+      return {
+        gameId: a.gameId,
+        title: game?.title ?? a.gameId,
+        icon: game?.icon ?? '🎮',
+        plays: a.plays,
+        coinsEarned: a.coinsEarned,
+        lastPlayedAt: a.lastPlayedAt,
+      };
+    }),
   );
-
-  /** Top 3 shown on the podium. */
-  readonly podium = computed(() => this.ranking().slice(0, 3));
-
-  /** Your position in the selected ranking. */
-  readonly myRank = computed(
-    () => this.ranking().findIndex((p) => p.id === this.me().id) + 1,
-  );
-
-  /** Prizes for the top positions this week. */
-  readonly prizes = [
-    { place: '1st', coins: 5000, icon: '🥇' },
-    { place: '2nd', coins: 3000, icon: '🥈' },
-    { place: '3rd', coins: 1500, icon: '🥉' },
-    { place: '4th – 10th', coins: 500, icon: '🎖️' },
-  ];
-
-  setPeriod(period: Period): void {
-    this.period.set(period);
-  }
-
-  /** Returns the score that matches the selected tab. */
-  scoreOf(player: Player): number {
-    return this.period() === 'weekly' ? player.weeklyScore : player.allTimeScore;
-  }
-
-  /** Turns a two-letter country code into a flag emoji. */
-  flag(countryCode: string): string {
-    return countryCode
-      .toUpperCase()
-      .split('')
-      .map((char) => String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 65))
-      .join('');
-  }
 }

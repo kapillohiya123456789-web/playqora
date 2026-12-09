@@ -9,7 +9,7 @@ import { Game } from '../../core/models';
 import { GameCard } from '../../shared/game-card/game-card';
 import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 
-/** Landing page: hero, featured games, surveys, rewards, how it works, leaderboard preview, call to action. */
+/** Landing page: hero, featured games, surveys, rewards, how it works, community (empty state), call to action. */
 @Component({
   selector: 'app-home',
   imports: [RouterLink, DecimalPipe, GameCard, CoinIcon],
@@ -29,7 +29,7 @@ export class Home {
   readonly surveys = computed(() => this.surveyService.surveys().slice(0, 4));
   readonly totalSurveys = computed(() => this.surveyService.surveys().length);
 
-  /** The signed-in player, used for the balance card. */
+  /** The device profile, used for the balance card. Starts at zero for every visitor. */
   readonly player = this.playerService.player;
   readonly level = this.playerService.level;
   readonly levelProgress = this.playerService.levelProgress;
@@ -39,9 +39,6 @@ export class Home {
   readonly spotlightRewards = computed(() =>
     [...this.rewardService.rewards()].filter((r) => r.stock !== 0).sort((a, b) => a.cost - b.cost).slice(0, 3),
   );
-
-  /** The top 5 players this week. */
-  readonly topPlayers = computed(() => this.playerService.weeklyRanking().slice(0, 5));
 
   /**
    * Ways to earn coins. Only "Play a game" adds demo coins today (the biggest

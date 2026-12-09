@@ -1,61 +1,117 @@
 <div class="container fade-up">
   <div class="page-header">
     <h1>My <span class="text-gradient">profile</span></h1>
-    <p>Track your progress, coins and achievements. This profile shows sample demo data.</p>
+    <p>Your demo progress on this device. There are no registered accounts yet, so nothing here is shared with anyone.</p>
   </div>
 
   <div class="layout">
-    <!-- Left column: player card -->
+    <!-- Left column: device profile card -->
     <aside class="card player-card">
       <div class="avatar" aria-hidden="true">{{ player().avatar }}</div>
-      <h2>{{ player().username }}</h2>
-      <span class="badge badge-gold">{{ tier().icon }} {{ tier().name }} tier</span>
-      <p class="text-muted joined">Member since {{ player().joinedAt | date:'MMM yyyy' }}</p>
+      <h2>{{ displayName() }}</h2>
+      <span class="badge">Device profile · not an account</span>
+      <p class="text-muted small device-note">
+        Your nickname and avatar are saved only in this browser. Playqora has no registered accounts yet.
+      </p>
+
+      @if (editing()) {
+        <form class="profile-form" (ngSubmit)="saveProfile()" novalidate aria-label="Edit device profile">
+          <label for="nickname">Nickname (optional)</label>
+          <input
+            id="nickname"
+            name="nickname"
+            type="text"
+            [maxlength]="nicknameMaxLength"
+            placeholder="Up to {{ nicknameMaxLength }} characters"
+            autocomplete="off"
+            [ngModel]="draftNickname()"
+            (ngModelChange)="draftNickname.set($event)"
+            aria-describedby="nickname-help"
+          />
+          <span id="nickname-help" class="text-muted small">Leave empty to stay "{{ guestName }}". Saved on this device only.</span>
+
+          <span class="form-label">Avatar</span>
+          <div class="avatars" role="radiogroup" aria-label="Avatar">
+            @for (avatar of avatars; track avatar) {
+              <button
+                type="button"
+                class="chip avatar-chip"
+                role="radio"
+                [class.active]="draftAvatar() === avatar"
+                [attr.aria-checked]="draftAvatar() === avatar"
+                (click)="draftAvatar.set(avatar)"
+              >
+                {{ avatar }}
+              </button>
+            }
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost btn-sm" (click)="cancelEditing()">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save on this device</button>
+          </div>
+        </form>
+      } @else {
+        <button type="button" class="btn btn-ghost btn-sm edit-profile" (click)="startEditing()">
+          @if (player().nickname) { Edit nickname and avatar } @else { Choose a nickname and avatar }
+        </button>
+      }
+
+      <p class="text-muted joined">
+        @if (player().firstPlayedAt; as first) {
+          First demo game played {{ first | date:'MMM d, y' }}
+        } @else {
+          No games played on this device yet
+        }
+      </p>
 
       <div class="level">
         <div class="level-row">
-          <strong>Level {{ level() }}</strong>
+          <strong>Level {{ level() }} · {{ tier().icon }} {{ tier().name }}</strong>
           <span class="text-muted">{{ xpIntoLevel() | number }} / {{ xpPerLevel | number }} XP</span>
         </div>
         <div class="progress">
           <div class="progress-fill" [style.width.%]="levelProgress()"></div>
         </div>
-        <span class="text-muted small">{{ xpPerLevel - xpIntoLevel() | number }} XP to level {{ level() + 1 }}</span>
+        <span class="text-muted small">{{ xpPerLevel - xpIntoLevel() | number }} XP to level {{ level() + 1 }} · demo tier</span>
       </div>
 
       <div class="wallet">
-        <span class="text-muted">Coin balance</span>
+        <span class="text-muted">Demo coin balance</span>
         <span class="wallet-value"><app-coin-icon /> {{ player().coins | number }}</span>
-        <a routerLink="/redeem" class="btn btn-primary btn-sm">Spend coins</a>
+        <a routerLink="/redeem" class="btn btn-primary btn-sm">Preview redeem</a>
       </div>
     </aside>
 
     <!-- Right column -->
     <div class="main">
-      <!-- Stats -->
+      <!-- Stats: every number is counted from what happened in this browser -->
       <div class="grid grid-4 stats">
         <div class="card stat">
           <span class="stat-value">{{ player().gamesPlayed | number }}</span>
-          <span class="stat-label">Games played</span>
+          <span class="stat-label">Demo games played</span>
         </div>
         <div class="card stat">
-          <span class="stat-value">{{ player().wins | number }}</span>
-          <span class="stat-label">Wins</span>
+          <span class="stat-value">{{ totalEarned() | number }}</span>
+          <span class="stat-label">Demo coins earned</span>
         </div>
         <div class="card stat">
-          <span class="stat-value">{{ winRate() }}%</span>
-          <span class="stat-label">Win rate</span>
+          <span class="stat-value">{{ totalSpent() | number }}</span>
+          <span class="stat-label">Demo coins spent</span>
         </div>
         <div class="card stat">
-          <span class="stat-value">#{{ weeklyRank() }}</span>
-          <span class="stat-label">Weekly rank</span>
+          <span class="stat-value">{{ surveysCompleted() | number }}</span>
+          <span class="stat-label">Demo surveys completed</span>
         </div>
       </div>
 
-      <!-- Achievements -->
+      <!-- Achievements, all based on real counts from this device -->
       <section class="block">
         <div class="section-header">
-          <h2 class="section-title">Achievements</h2>
+          <div>
+            <h2 class="section-title">Achievements</h2>
+            <p class="section-subtitle">Unlocked by what you actually did on this device.</p>
+          </div>
         </div>
         <div class="grid grid-3">
           @for (item of achievements(); track item.title) {
@@ -99,7 +155,7 @@
               </span>
             </div>
           } @empty {
-            <div class="empty-state">No transactions yet. Play a game to earn your first coins!</div>
+            <div class="empty-state">No transactions yet. Play a demo game to earn your first demo coins.</div>
           }
         </div>
       </section>
@@ -110,8 +166,8 @@
           <div>
             <h2 id="demo-reset-title" class="demo-reset-title">Demo data</h2>
             <p class="text-muted small">
-              Your demo progress (coins, coin history, completed surveys and redeem requests) is saved only in
-              this browser. Resetting puts everything back to the original sample data.
+              Your demo progress (nickname, avatar, coins, coin history, game activity, completed surveys and redeem
+              requests) is saved only in this browser. Resetting clears it and starts again from zero.
             </p>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" (click)="resetDemoData()">Reset demo data</button>

@@ -7,7 +7,11 @@
 /** The categories a game can belong to. */
 export type GameCategory = 'Arcade' | 'Puzzle' | 'Strategy' | 'Racing' | 'Cards' | 'Sports';
 
-/** One game in the catalog. */
+/**
+ * One game in the catalog.
+ * There is deliberately no rating or "players online" field: nobody has
+ * rated these demo games and the site cannot count other players.
+ */
 export interface Game {
   id: string;
   title: string;
@@ -17,11 +21,7 @@ export interface Game {
   icon: string;
   /** A CSS gradient used as the card "artwork". */
   gradient: string;
-  /** Average rating from 0 to 5. */
-  rating: number;
-  /** How many people are playing right now. */
-  playersOnline: number;
-  /** Coins a player earns for one play session. */
+  /** Demo coins a visitor earns for one play session. */
   coinsPerPlay: number;
   /** Featured games are shown on the home page. */
   featured: boolean;
@@ -39,7 +39,7 @@ export interface Reward {
   category: RewardCategory;
   /** Price in coins. */
   cost: number;
-  /** How many are left. `null` means unlimited. */
+  /** How many are left. `null` means no stock is tracked. */
   stock: number | null;
 }
 
@@ -53,24 +53,32 @@ export interface RewardTier {
   color: string;
 }
 
-/** A player account. */
+/**
+ * The visitor's device profile.
+ * This is NOT a registered account: everything in it is chosen or earned in
+ * this browser only and is never sent anywhere.
+ */
 export interface Player {
-  id: string;
-  username: string;
+  /** Nickname chosen by the visitor. `null` until one is chosen (shown as "Guest"). */
+  nickname: string | null;
   /** An emoji avatar. */
   avatar: string;
-  country: string;
   /** Total experience points. Level is calculated from this. */
   xp: number;
   coins: number;
+  /** Demo sessions started on this device. */
   gamesPlayed: number;
-  wins: number;
-  /** Points scored this week (used by the leaderboard). */
-  weeklyScore: number;
-  /** Points scored since joining (used by the leaderboard). */
-  allTimeScore: number;
-  /** ISO date string, e.g. "2025-03-14". */
-  joinedAt: string;
+  /** ISO date-time of the first demo session on this device, `null` until then. */
+  firstPlayedAt: string | null;
+}
+
+/** How often one game was played on this device. */
+export interface GameActivity {
+  gameId: string;
+  plays: number;
+  coinsEarned: number;
+  /** ISO date-time string. */
+  lastPlayedAt: string;
 }
 
 /** A record of coins earned or spent. */
@@ -115,7 +123,7 @@ export interface RedeemRequest {
   points: number;
   /** Money value shown to the player, e.g. "₹50.00" or "$1.00". */
   value: string;
-  /** Where the money goes: mobile number, UPI id or email. */
+  /** Where the money would go, always in masked form: mobile number, UPI id or email. */
   destination: string;
   status: 'Pending' | 'Approved' | 'Rejected' | 'Paid';
   /** ISO date-time string. */

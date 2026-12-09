@@ -27,9 +27,9 @@
     <label class="sort">
       <span class="text-muted">Sort by</span>
       <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)" aria-label="Sort games">
-        <option value="popular">Most popular</option>
-        <option value="rating">Highest rated</option>
-        <option value="coins">Most coins</option>
+        <option value="name">Name (A to Z)</option>
+        <option value="coins">Most demo coins</option>
+        <option value="played">Most played on this device</option>
       </select>
     </label>
   </div>

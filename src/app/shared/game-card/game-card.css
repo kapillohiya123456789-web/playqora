@@ -60,13 +60,6 @@ h3 {
   margin: 0;
 }
 
-.rating {
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
 .category {
   font-size: 0.8rem;
   color: var(--neon-cyan);

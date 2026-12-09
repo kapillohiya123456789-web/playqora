@@ -1,8 +1,10 @@
 // ---------------------------------------------------------------
-// Realistic placeholder data. Later you can replace this file with
-// real API calls without touching the components.
+// Demo catalog data: sample games, surveys, rewards and tiers.
+// Everything here is content the site offers, never people or activity.
+// There are no sample players, no sample history and no sample payments:
+// a visitor starts from zero and only what they do in this browser is shown.
 // ---------------------------------------------------------------
-import { Game, Player, RedeemRequest, Reward, RewardTier, Survey, Transaction } from './models';
+import { Game, Player, Reward, RewardTier, Survey } from './models';
 
 export const MOCK_GAMES: Game[] = [
   {
@@ -12,8 +14,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Drift through glowing city streets and outrun rival drivers in high-speed night races.',
     icon: '🏎️',
     gradient: 'linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%)',
-    rating: 4.8,
-    playersOnline: 2140,
     coinsPerPlay: 40,
     featured: true,
   },
@@ -24,8 +24,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Match falling blocks and trigger explosive chain reactions before the grid fills up.',
     icon: '🧩',
     gradient: 'linear-gradient(135deg, #f472b6 0%, #fb923c 100%)',
-    rating: 4.6,
-    playersOnline: 1875,
     coinsPerPlay: 25,
     featured: true,
   },
@@ -36,8 +34,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Pilot a starfighter and protect the last colony from endless waves of alien invaders.',
     icon: '🚀',
     gradient: 'linear-gradient(135deg, #6366f1 0%, #06b6d4 100%)',
-    rating: 4.7,
-    playersOnline: 3320,
     coinsPerPlay: 35,
     featured: true,
   },
@@ -48,8 +44,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Build your castle, train an army and conquer neighbouring realms turn by turn.',
     icon: '🏰',
     gradient: 'linear-gradient(135deg, #10b981 0%, #3b82f6 100%)',
-    rating: 4.5,
-    playersOnline: 980,
     coinsPerPlay: 50,
     featured: true,
   },
@@ -60,8 +54,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Bluff, bet and read your opponents in fast-paced free-to-play poker tables.',
     icon: '🃏',
     gradient: 'linear-gradient(135deg, #ef4444 0%, #a855f7 100%)',
-    rating: 4.4,
-    playersOnline: 1430,
     coinsPerPlay: 30,
     featured: false,
   },
@@ -72,8 +64,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Retro-style football with power shots, trick passes and quick 3-minute matches.',
     icon: '⚽',
     gradient: 'linear-gradient(135deg, #22c55e 0%, #eab308 100%)',
-    rating: 4.3,
-    playersOnline: 760,
     coinsPerPlay: 20,
     featured: false,
   },
@@ -84,8 +74,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Swap and match magical crystals across 500 hand-crafted levels.',
     icon: '💎',
     gradient: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
-    rating: 4.6,
-    playersOnline: 2560,
     coinsPerPlay: 25,
     featured: false,
   },
@@ -96,8 +84,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Master tight corners and nitro boosts across desert, snow and coastal tracks.',
     icon: '🏁',
     gradient: 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)',
-    rating: 4.2,
-    playersOnline: 640,
     coinsPerPlay: 35,
     featured: false,
   },
@@ -108,8 +94,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Survive the night. Grab weapons, barricade doors and hold out until sunrise.',
     icon: '🧟',
     gradient: 'linear-gradient(135deg, #14b8a6 0%, #84cc16 100%)',
-    rating: 4.5,
-    playersOnline: 1990,
     coinsPerPlay: 30,
     featured: false,
   },
@@ -120,8 +104,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Ranked chess with timed blitz modes and daily puzzles from grandmaster games.',
     icon: '♟️',
     gradient: 'linear-gradient(135deg, #64748b 0%, #0f172a 100%)',
-    rating: 4.9,
-    playersOnline: 1120,
     coinsPerPlay: 45,
     featured: false,
   },
@@ -132,8 +114,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Classic Klondike and Spider solitaire with daily challenges and golden streaks.',
     icon: '🂡',
     gradient: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
-    rating: 4.1,
-    playersOnline: 870,
     coinsPerPlay: 15,
     featured: false,
   },
@@ -144,8 +124,6 @@ export const MOCK_GAMES: Game[] = [
     description: 'Street basketball with slam-dunk combos, 1v1 duels and weekly tournaments.',
     icon: '🏀',
     gradient: 'linear-gradient(135deg, #f97316 0%, #8b5cf6 100%)',
-    rating: 4.4,
-    playersOnline: 530,
     coinsPerPlay: 20,
     featured: false,
   },
@@ -159,7 +137,7 @@ export const MOCK_REWARDS: Reward[] = [
     icon: '🎁',
     category: 'Gift Card',
     cost: 5000,
-    stock: 120,
+    stock: null,
   },
   {
     id: 'steam-10',
@@ -168,7 +146,7 @@ export const MOCK_REWARDS: Reward[] = [
     icon: '🎮',
     category: 'Gift Card',
     cost: 9500,
-    stock: 45,
+    stock: null,
   },
   {
     id: 'xp-boost',
@@ -213,7 +191,7 @@ export const MOCK_REWARDS: Reward[] = [
     icon: '🧥',
     category: 'Merch',
     cost: 18000,
-    stock: 20,
+    stock: null,
   },
   {
     id: 'mousepad',
@@ -222,7 +200,7 @@ export const MOCK_REWARDS: Reward[] = [
     icon: '🖱️',
     category: 'Merch',
     cost: 7000,
-    stock: 35,
+    stock: null,
   },
 ];
 
@@ -257,44 +235,22 @@ export const MOCK_TIERS: RewardTier[] = [
   },
 ];
 
-/** The demo user who is "logged in". */
-export const MOCK_CURRENT_PLAYER: Player = {
-  id: 'me',
-  username: 'NovaStrike',
-  avatar: '🦊',
-  country: 'IN',
-  xp: 4320,
-  coins: 3250,
-  gamesPlayed: 187,
-  wins: 94,
-  weeklyScore: 8420,
-  allTimeScore: 61200,
-  joinedAt: '2025-02-11',
+/**
+ * Where every visitor starts: no nickname, no coins, no history.
+ * The nickname and avatar can be chosen on the profile page and are saved
+ * in this browser only. This is a device profile, not a registered account.
+ */
+export const DEFAULT_PLAYER: Player = {
+  nickname: null,
+  avatar: '🎮',
+  xp: 0,
+  coins: 0,
+  gamesPlayed: 0,
+  firstPlayedAt: null,
 };
 
-/** Other players who appear on the leaderboard. */
-export const MOCK_PLAYERS: Player[] = [
-  { id: 'p1', username: 'ShadowByte', avatar: '🐺', country: 'US', xp: 24100, coins: 12400, gamesPlayed: 920, wins: 611, weeklyScore: 15230, allTimeScore: 184500, joinedAt: '2024-06-02' },
-  { id: 'p2', username: 'PixelQueen', avatar: '👑', country: 'GB', xp: 21800, coins: 9800, gamesPlayed: 845, wins: 540, weeklyScore: 14110, allTimeScore: 172300, joinedAt: '2024-07-19' },
-  { id: 'p3', username: 'TurboTaka', avatar: '🐉', country: 'JP', xp: 19500, coins: 7600, gamesPlayed: 790, wins: 498, weeklyScore: 12870, allTimeScore: 160900, joinedAt: '2024-09-05' },
-  { id: 'p4', username: 'LunaFrost', avatar: '🌙', country: 'DE', xp: 15200, coins: 5400, gamesPlayed: 610, wins: 377, weeklyScore: 11960, allTimeScore: 121400, joinedAt: '2024-11-23' },
-  { id: 'p5', username: 'BlazeKing', avatar: '🔥', country: 'BR', xp: 13700, coins: 4900, gamesPlayed: 580, wins: 342, weeklyScore: 10740, allTimeScore: 110200, joinedAt: '2025-01-08' },
-  { id: 'p6', username: 'ZenMaster', avatar: '🧘', country: 'KR', xp: 12100, coins: 6100, gamesPlayed: 505, wins: 330, weeklyScore: 9980, allTimeScore: 98600, joinedAt: '2025-01-30' },
-  { id: 'p7', username: 'CyberNinja', avatar: '🥷', country: 'CA', xp: 9800, coins: 3300, gamesPlayed: 430, wins: 251, weeklyScore: 9120, allTimeScore: 80400, joinedAt: '2025-03-14' },
-  { id: 'p8', username: 'IronWolf', avatar: '🐾', country: 'AU', xp: 8600, coins: 2900, gamesPlayed: 398, wins: 212, weeklyScore: 7650, allTimeScore: 72100, joinedAt: '2025-04-02' },
-  { id: 'p9', username: 'MysticRay', avatar: '🔮', country: 'FR', xp: 6900, coins: 2100, gamesPlayed: 310, wins: 160, weeklyScore: 6480, allTimeScore: 55800, joinedAt: '2025-05-21' },
-  { id: 'p10', username: 'StormChaser', avatar: '🌪️', country: 'MX', xp: 5100, coins: 1800, gamesPlayed: 240, wins: 118, weeklyScore: 5920, allTimeScore: 43900, joinedAt: '2025-06-10' },
-  { id: 'p11', username: 'GhostPixel', avatar: '👻', country: 'ES', xp: 3900, coins: 1200, gamesPlayed: 180, wins: 85, weeklyScore: 4870, allTimeScore: 32600, joinedAt: '2025-07-04' },
-];
-
-export const MOCK_TRANSACTIONS: Transaction[] = [
-  { id: 't1', type: 'earn', title: 'Played Galaxy Defender', amount: 35, date: '2026-12-06T18:42:00Z' },
-  { id: 't2', type: 'earn', title: 'Daily login bonus (sample record)', amount: 100, date: '2026-12-06T09:05:00Z' },
-  { id: 't3', type: 'redeem', title: '2x XP Boost (24h)', amount: -800, date: '2026-12-05T20:15:00Z' },
-  { id: 't4', type: 'earn', title: 'Played Neon Racer', amount: 40, date: '2026-12-05T19:30:00Z' },
-  { id: 't5', type: 'earn', title: 'Weekly leaderboard reward (sample record)', amount: 500, date: '2026-12-01T00:00:00Z' },
-  { id: 't6', type: 'redeem', title: 'Neon Racer Car Skin', amount: -1200, date: '2026-11-28T16:20:00Z' },
-];
+/** Emoji avatars a visitor can pick for the device profile. */
+export const AVATAR_CHOICES: readonly string[] = ['🎮', '🦊', '🐺', '🐉', '🌙', '🔥', '🧘', '🤖', '🔮', '👻', '🐼', '🦄'];
 
 export const MOCK_SURVEYS: Survey[] = [
   {
@@ -350,8 +306,3 @@ export const MOCK_SURVEYS: Survey[] = [
   },
 ];
 
-/** Sample redeem history. Demo data only: no real payment was made. */
-export const MOCK_REDEEM_REQUESTS: RedeemRequest[] = [
-  { id: 'R-1001', method: 'UPI', points: 500, value: '₹50.00', destination: 'ne********@upi', status: 'Paid', date: '2026-11-30T14:20:00Z' },
-  { id: 'R-1002', method: 'PayPal', points: 1000, value: '$1.00', destination: 'ne********@example.com', status: 'Pending', date: '2026-12-05T09:40:00Z' },
-];

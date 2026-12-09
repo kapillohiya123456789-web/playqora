@@ -114,10 +114,10 @@
     <div class="rewards-layout">
       <!-- Balance card -->
       <div class="card balance">
-        <span class="text-muted">Your balance</span>
+        <span class="text-muted">Your demo coins on this device</span>
         <span class="balance-value"><app-coin-icon /> {{ player().coins | number }}</span>
         <div class="balance-level">
-          <span>Level {{ level() }} · {{ currentTier().icon }} {{ currentTier().name }}</span>
+          <span>Level {{ level() }} · {{ currentTier().icon }} {{ currentTier().name }} (demo)</span>
           <span class="text-muted">{{ levelProgress() }}% to next level</span>
         </div>
         <div class="progress">
@@ -182,30 +182,24 @@
   </div>
 </section>
 
-<!-- ===== Leaderboard preview ===== -->
+<!-- ===== Community: honest empty state, no invented players ===== -->
 <section class="section">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Compete</span>
-        <h2 class="section-title">This week's top players</h2>
-        <p class="section-subtitle">Simulated players and scores shown as sample data.</p>
+        <span class="eyebrow">Community</span>
+        <h2 class="section-title">No registered players yet</h2>
+        <p class="section-subtitle">Playqora has no player accounts, so there are no player counts, rankings or testimonials to show. We never display invented ones.</p>
       </div>
-      <a routerLink="/leaderboard" class="btn btn-ghost btn-sm">Full leaderboard →</a>
+      <a routerLink="/leaderboard" class="btn btn-ghost btn-sm">Your activity →</a>
     </div>
 
-    <div class="card board">
-      @for (player of topPlayers(); track player.id; let i = $index) {
-        <div class="row" [class.me]="player.id === 'me'">
-          <span class="rank" [class.top]="i < 3">{{ i + 1 }}</span>
-          <span class="avatar" aria-hidden="true">{{ player.avatar }}</span>
-          <span class="name">
-            {{ player.username }}
-            @if (player.id === 'me') { <span class="badge">You</span> }
-          </span>
-          <span class="score">{{ player.weeklyScore | number }} pts</span>
-        </div>
-      }
+    <div class="card community">
+      <span class="community-icon" aria-hidden="true">👋</span>
+      <div>
+        <h3>Be the first to join</h3>
+        <p class="text-muted">Sign-up is not open yet. Until then, everything you do here is saved only in your own browser and is never shared.</p>
+      </div>
     </div>
   </div>
 </section>

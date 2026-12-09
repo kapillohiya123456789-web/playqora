@@ -73,17 +73,11 @@
 .step-icon-coin { color: var(--gold); }
 .step h3 { font-size: 1.1rem; }
 
-/* ---- Leaderboard preview ---- */
-.board { overflow: hidden; }
-.row { display: grid; grid-template-columns: 2.5rem 2.5rem 1fr auto; align-items: center; gap: 0.75rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); transition: background 0.2s; }
-.row:hover { background: var(--bg-hover); }
-.row:last-child { border-bottom: 0; }
-.row.me { background: rgba(34, 211, 238, 0.06); }
-.rank { font-weight: 800; color: var(--text-muted); text-align: center; }
-.rank.top { color: var(--gold); }
-.avatar { font-size: 1.4rem; text-align: center; }
-.name { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
-.score { font-variant-numeric: tabular-nums; color: var(--neon-cyan); font-weight: 700; }
+/* ---- Community (honest empty state) ---- */
+.community { display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem 1.75rem; }
+.community-icon { font-size: 2.5rem; }
+.community h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.community p { margin: 0; max-width: 60ch; }
 
 /* ---- CTA ---- */
 .cta { padding: 2px; border-radius: var(--radius); background: var(--gradient-brand); box-shadow: var(--glow-purple); }

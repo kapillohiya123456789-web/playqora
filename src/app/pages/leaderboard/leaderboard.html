@@ -1,85 +1,64 @@
 <div class="container fade-up">
   <div class="page-header">
-    <span class="badge badge-purple">🏆 You are ranked #{{ myRank() }}</span>
+    <span class="badge badge-purple">🏆 Leaderboard</span>
     <h1>Leader<span class="text-gradient">board</span></h1>
-    <p>Sample leaderboard with simulated players. Scores do not reset and no prizes are awarded in the demo.</p>
+    <p>Rankings of real players will appear here once Playqora has player accounts. Until then there is nothing to rank.</p>
   </div>
 
   <div class="card demo-note" role="note">
-    <strong>Demo preview.</strong>
-    <span class="text-muted">The players and scores shown here are sample data, not real users. Prizes are demo coins with no cash value.</span>
-  </div>
-
-  <!-- Tabs -->
-  <div class="tabs" role="tablist">
-    <button type="button" class="chip" role="tab" [class.active]="period() === 'weekly'" [attr.aria-selected]="period() === 'weekly'" (click)="setPeriod('weekly')">
-      This week
-    </button>
-    <button type="button" class="chip" role="tab" [class.active]="period() === 'alltime'" [attr.aria-selected]="period() === 'alltime'" (click)="setPeriod('alltime')">
-      All time
-    </button>
-  </div>
-
-  <!-- Podium for the top 3 -->
-  <div class="podium">
-    @for (player of podium(); track player.id; let i = $index) {
-      <div class="card podium-card" [class.first]="i === 0" [class.me]="player.id === me().id">
-        <span class="medal" aria-hidden="true">{{ i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉' }}</span>
-        <span class="avatar" aria-hidden="true">{{ player.avatar }}</span>
-        <h3>{{ player.username }}</h3>
-        <span class="text-muted">{{ flag(player.country) }} Level {{ (player.xp / 1000) | number:'1.0-0' }}</span>
-        <span class="score">{{ scoreOf(player) | number }} pts</span>
-      </div>
-    }
+    <strong>No players yet.</strong>
+    <span class="text-muted">Playqora has no registered players, so there is no leaderboard to show. Be the first to join when sign-up opens. Nothing on this page is simulated: the table below only counts what you did in this browser.</span>
   </div>
 
   <div class="layout">
-    <!-- Full table -->
-    <div class="card table-card">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Player</th>
-            <th class="hide-sm">Country</th>
-            <th class="hide-sm">Wins</th>
-            <th>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (player of ranking(); track player.id; let i = $index) {
-            <tr [class.me]="player.id === me().id">
-              <td class="rank" [class.top]="i < 3">{{ i + 1 }}</td>
-              <td>
-                <span class="player-cell">
-                  <span class="avatar-sm" aria-hidden="true">{{ player.avatar }}</span>
-                  <span class="name">{{ player.username }}</span>
-                  @if (player.id === me().id) { <span class="badge">You</span> }
-                </span>
-              </td>
-              <td class="hide-sm">{{ flag(player.country) }} {{ player.country }}</td>
-              <td class="hide-sm">{{ player.wins | number }}</td>
-              <td class="score">{{ scoreOf(player) | number }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <!-- Only genuine, device-local activity -->
+    <section class="card table-card" aria-labelledby="activity-title">
+      <div class="table-head">
+        <h2 id="activity-title">Your activity on this device</h2>
+        <p class="text-muted small">Saved in this browser only. Not shared with anyone and not ranked against anyone.</p>
+      </div>
 
-    <!-- Prize list -->
+      @if (rows().length > 0) {
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Game</th>
+              <th>Plays</th>
+              <th class="hide-sm">Last played</th>
+              <th>Demo coins</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.gameId; let i = $index) {
+              <tr>
+                <td class="rank">{{ i + 1 }}</td>
+                <td>
+                  <span class="player-cell">
+                    <span class="avatar-sm" aria-hidden="true">{{ row.icon }}</span>
+                    <span class="name">{{ row.title }}</span>
+                  </span>
+                </td>
+                <td>{{ row.plays | number }}</td>
+                <td class="hide-sm">{{ row.lastPlayedAt | date: 'MMM d, y · h:mm a' }}</td>
+                <td class="score">{{ row.coinsEarned | number }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <div class="empty-state">
+          <p>No games played on this device yet.</p>
+          <a routerLink="/games" class="btn btn-primary btn-sm">Play a demo game</a>
+        </div>
+      }
+    </section>
+
+    <!-- Prizes: planned only, no values -->
     <aside class="card prizes">
-      <h3>Weekly prizes (planned)</h3>
-      <p class="text-muted">Planned prize table with sample values. Prizes are not awarded in the demo and have no cash value.</p>
-      <ul>
-        @for (prize of prizes; track prize.place) {
-          <li>
-            <span aria-hidden="true">{{ prize.icon }}</span>
-            <span class="place">{{ prize.place }}</span>
-            <span class="coins"><app-coin-icon /> {{ prize.coins | number }}</span>
-          </li>
-        }
-      </ul>
-      <a routerLink="/games" class="btn btn-primary">Climb the ranks</a>
+      <h3>Weekly prizes</h3>
+      <p class="text-muted">Planned feature. No prize values have been decided and nothing is awarded in the demo.</p>
+      <a routerLink="/games" class="btn btn-primary">Play a demo game</a>
     </aside>
   </div>
 </div>

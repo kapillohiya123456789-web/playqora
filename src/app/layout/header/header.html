@@ -22,7 +22,7 @@
 
     <div class="header-actions">
       <!-- Coin balance. Clicking it opens the profile page. -->
-      <a routerLink="/profile" class="coin-pill" title="Your coin balance" (click)="closeMenu()">
+      <a routerLink="/profile" class="coin-pill" title="Demo coins on this device" (click)="closeMenu()">
         <app-coin-icon class="coin-icon" />
         <span>{{ player().coins | number }}</span>
       </a>
