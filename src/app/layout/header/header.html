@@ -12,6 +12,7 @@
         <a
           [routerLink]="link.path"
           routerLinkActive="active"
+          ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: link.path === '/' }"
           (click)="closeMenu()"
         >

@@ -101,6 +101,29 @@ img {
   outline-offset: 2px;
 }
 
+/* "Skip to main content" link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--neon-cyan);
+  color: #0a0e1a;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
+
 /* ---------- 3. Shared helper classes ---------- */
 
 /* Centers the page content and sets side padding */
@@ -238,6 +261,7 @@ section[id] {
 .btn-sm {
   padding: 0.45rem 1rem;
   font-size: 0.85rem;
+  min-height: 40px; /* comfortable tap target on phones */
 }
 
 /* Small colored labels */
@@ -276,6 +300,7 @@ section[id] {
 /* Pill-shaped filter / tab buttons */
 .chip {
   padding: 0.45rem 1rem;
+  min-height: 40px; /* comfortable tap target on phones */
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   background: transparent;

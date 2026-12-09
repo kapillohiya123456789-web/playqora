@@ -1,6 +1,9 @@
+<!-- Keyboard users can jump straight past the navigation -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
 <app-header />
 
-<main class="site-main">
+<main id="main" class="site-main" tabindex="-1">
   <!-- The router puts the current page here -->
   <router-outlet />
 </main>

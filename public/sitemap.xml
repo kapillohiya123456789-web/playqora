@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every prerendered page. Update the host if the site moves to a custom domain. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://playqora.netlify.app/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/games/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/surveys/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/surveys/s1/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/surveys/s2/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/surveys/s3/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/surveys/s4/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/redeem/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/leaderboard/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/profile/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/about/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/contact/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/privacy/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://playqora.netlify.app/terms/</loc><lastmod>2026-12-09</lastmod></url>
+</urlset>
