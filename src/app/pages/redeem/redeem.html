@@ -1,13 +1,14 @@
 <div class="container fade-up">
   <div class="page-header">
-    <h1>Redeem <span class="text-gradient">points</span></h1>
-    <p>A preview of how demo points could one day be redeemed through Paytm, UPI or PayPal. Nothing is paid out.</p>
+    <span class="badge badge-gold">Concept preview · no real payouts</span>
+    <h1>Redeem <span class="text-gradient">preview</span></h1>
+    <p>A preview of how demo points could one day be redeemed through Paytm or UPI. Nothing is paid out.</p>
   </div>
 
   <!-- Demo notice -->
   <div class="card demo-note" role="note">
     <strong>Demo mode.</strong>
-    <span class="text-muted">No payment provider is connected yet. Requests are recorded for testing only and no real money is transferred. Only a masked copy of your payment details (for example 98******10) is kept in this browser's demo history; the full number or address is never saved.</span>
+    <span class="text-muted">Real payouts are not available. No payment method is connected and no money has ever been paid. Requests are recorded for testing only. Only a masked copy of your payment details (for example 98******10) is kept in this browser's demo history; the full number or address is never saved.</span>
   </div>
 
   <div class="redeem-layout">
@@ -55,7 +56,7 @@
               <div><dt>Payment method</dt><dd>{{ selectedMethod().icon }} {{ selectedMethod().id }}</dd></div>
               <div><dt>{{ selectedMethod().fieldLabel }}</dt><dd>{{ details().trim() }}</dd></div>
               <div><dt>Points to redeem</dt><dd>{{ selectedAmount() | number }} points</dd></div>
-              <div><dt>You receive</dt><dd class="money">{{ payoutValue() }}</dd></div>
+              <div><dt>You would receive (demo)</dt><dd class="money">{{ payoutValue() }}</dd></div>
               <div><dt>Balance after</dt><dd>{{ player().coins - selectedAmount() | number }} points</dd></div>
             </dl>
             <div class="review-actions">
@@ -76,7 +77,7 @@
               </div>
             </div>
           } @else {
-            <h2 class="step-title">1. Choose a payment method</h2>
+            <h2 class="step-title">1. Choose a payment method (demo)</h2>
             <div class="grid grid-3 methods" role="radiogroup" aria-label="Payment method">
               @for (method of methods; track method.id) {
                 <button
@@ -138,7 +139,7 @@
 
               <div class="summary">
                 <span>{{ selectedAmount() | number }} points → <strong class="money">{{ payoutValue() }}</strong> via {{ selectedMethod().id }}</span>
-                <button type="submit" class="btn btn-primary" [disabled]="!canSubmit()">Redeem now</button>
+                <button type="submit" class="btn btn-primary" [disabled]="!canSubmit()">Submit demo request</button>
               </div>
             </form>
           }

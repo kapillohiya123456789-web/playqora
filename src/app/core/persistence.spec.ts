@@ -142,7 +142,7 @@ describe('Demo progress persistence', () => {
     earn(session.player, 3);
     session.surveys.complete('s2');
     session.player.setProfile('Tester', '🦊');
-    session.redeem.submit(PAYMENT_METHODS[2], 100, 'tester@example.com');
+    session.redeem.submit(PAYMENT_METHODS[1], 100, 'tester@upi');
     TestBed.tick();
 
     session.storage.resetAll();

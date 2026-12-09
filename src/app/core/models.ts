@@ -112,8 +112,8 @@ export interface Survey {
   questions: SurveyQuestion[];
 }
 
-/** How a player can be paid out when redeeming points. */
-export type RedeemMethod = 'Paytm' | 'UPI' | 'PayPal';
+/** Payment methods shown in the redeem preview. None is connected; nothing is paid. */
+export type RedeemMethod = 'Paytm' | 'UPI';
 
 /** One request to convert points into money. */
 export interface RedeemRequest {

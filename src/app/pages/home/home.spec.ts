@@ -25,6 +25,8 @@ describe('Home', () => {
     await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('h1')?.textContent).toContain('Play Games. Complete Surveys.');
+    expect(el.querySelector('h1')?.textContent).toContain('Earn Demo Coins.');
+    expect(el.querySelector('h1')?.textContent).not.toContain('Earn Rewards.');
     expect(el.querySelector('.hero-actions a[href="/games"]')).toBeTruthy();
     expect(el.querySelector('.hero-actions a[href="/surveys"]')).toBeTruthy();
   });

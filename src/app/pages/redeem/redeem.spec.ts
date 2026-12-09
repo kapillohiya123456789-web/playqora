@@ -73,11 +73,11 @@ describe('Redeem', () => {
     const coins = playerService.player().coins;
     expect(coins).toBeGreaterThan(0);
 
-    component.selectMethod(component.methods[2]); // PayPal
+    component.selectMethod(component.methods[1]); // UPI
     component.selectAmount(1000);
-    expect(component.payoutValue()).toBe('$1.00');
-    expect(component.rateText()).toBe('100 points = $0.10');
-    expect(component.balanceValue()).toBe('$' + (coins / 1000).toFixed(2));
+    expect(component.payoutValue()).toBe('₹100.00');
+    expect(component.rateText()).toBe('100 points = ₹10.00');
+    expect(component.balanceValue()).toBe('₹' + (coins / 10).toFixed(2));
   });
 
   it('should mask payment details in the history', () => {

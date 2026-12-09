@@ -10,7 +10,7 @@ import { CoinIcon } from '../../shared/coin-icon/coin-icon';
 /** The three screens: fill in the form, review it, see the result. */
 type RedeemStep = 'form' | 'review' | 'done';
 
-/** Redeem points for money through Paytm, UPI or PayPal (demo requests only). */
+/** Redeem preview: demo requests through Paytm or UPI. No payment method is connected. */
 @Component({
   selector: 'app-redeem',
   imports: [DecimalPipe, DatePipe, FormsModule, RouterLink, CoinIcon],

@@ -39,7 +39,7 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
   {
     id: 'Paytm',
     icon: '📱',
-    description: 'Paid to your Paytm wallet.',
+    description: 'Would be paid to your Paytm wallet. Not connected in the demo.',
     fieldLabel: 'Paytm mobile number',
     placeholder: '10-digit mobile number',
     inputType: 'tel',
@@ -50,24 +50,13 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
   {
     id: 'UPI',
     icon: '🏦',
-    description: 'Transfer to any UPI app.',
+    description: 'Would be transferred to any UPI app. Not connected in the demo.',
     fieldLabel: 'UPI ID',
     placeholder: 'name@bank',
     inputType: 'text',
     ratePer100: 10,
     currency: '₹',
     isValid: (v) => /^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(v.trim()),
-  },
-  {
-    id: 'PayPal',
-    icon: '💳',
-    description: 'Sent to your PayPal account.',
-    fieldLabel: 'PayPal email address',
-    placeholder: 'you@example.com',
-    inputType: 'email',
-    ratePer100: 0.1,
-    currency: '$',
-    isValid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
   },
 ];
 
@@ -82,7 +71,7 @@ export function maskDestination(value: string): string {
   return v.length > 4 ? `${v.slice(0, 2)}${'*'.repeat(v.length - 4)}${v.slice(-2)}` : v;
 }
 
-const REDEEM_METHODS: readonly string[] = ['Paytm', 'UPI', 'PayPal'];
+const REDEEM_METHODS: readonly string[] = ['Paytm', 'UPI'];
 const REDEEM_STATUSES: readonly string[] = ['Pending', 'Approved', 'Rejected', 'Paid'];
 
 /**

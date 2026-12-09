@@ -19,7 +19,7 @@ export const routes: Routes = [
   {
     path: 'redeem',
     loadComponent: () => import('./pages/redeem/redeem').then((m) => m.Redeem),
-    title: 'Redeem | Playqora',
+    title: 'Redeem preview | Playqora',
   },
   // The old Rewards address still works: it opens the Redeem page.
   { path: 'rewards', redirectTo: 'redeem' },
