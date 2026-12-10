@@ -55,7 +55,11 @@ npm run build        # production build with prerendering, followed by the CSP c
 
 ## Deployment
 
-Netlify builds with `npm run build` and publishes `dist/playqora/browser`. Every route is prerendered to static HTML, so the site runs on Netlify's free plan without server functions.
+Netlify builds with `npm run build` and publishes `dist/playqora/browser` from the `master` branch (`netlify.toml`):
+
+- Every known page is prerendered to static HTML. Netlify serves these files from its CDN with the security headers listed in `netlify.toml`.
+- Netlify also deploys the Angular SSR server as a Netlify function (via the `@netlify/angular-runtime` build plugin). It only handles addresses that have no prerendered file: unknown pages, which return the "Page not found" page with HTTP 404, and survey ids that are not in the sample data. The headers for these responses are set in `src/app/app.routes.server.ts` (`SERVER_RENDERED_HEADERS`), because Netlify's static headers do not apply to function responses. `npm run csp:check` verifies that both copies of the security headers and of the Content Security Policy stay identical.
+- The function has no database, no API routes and no secrets. Its invocations count towards the Netlify free plan's monthly allowance, but normal browsing only touches static files.
 
 ## Author
 

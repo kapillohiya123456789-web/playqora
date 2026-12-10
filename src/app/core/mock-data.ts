@@ -174,35 +174,16 @@ export const MOCK_REWARDS: Reward[] = [
   },
 ];
 
+/**
+ * Demo tiers, reached by XP only. A tier is just a name and an icon shown on
+ * the profile and home pages; it does not unlock bonuses, prizes or any other
+ * benefit, so no perks are listed here (anything promised would be misleading).
+ */
 export const MOCK_TIERS: RewardTier[] = [
-  {
-    name: 'Bronze',
-    icon: '🥉',
-    minXp: 0,
-    perks: ['Earn coins from every game', 'Weekly leaderboard entry'],
-    color: '#cd7f32',
-  },
-  {
-    name: 'Silver',
-    icon: '🥈',
-    minXp: 2500,
-    perks: ['+10% coin bonus', 'Early access to new games', 'Silver profile badge'],
-    color: '#c0c0c0',
-  },
-  {
-    name: 'Gold',
-    icon: '🥇',
-    minXp: 7500,
-    perks: ['+25% coin bonus', 'Monthly bonus chest', 'Gold profile badge', 'Priority support'],
-    color: '#fbbf24',
-  },
-  {
-    name: 'Diamond',
-    icon: '💎',
-    minXp: 20000,
-    perks: ['+50% coin bonus', 'Exclusive Diamond rewards', 'Animated avatar frame', 'VIP tournaments'],
-    color: '#22d3ee',
-  },
+  { name: 'Bronze', icon: '🥉', minXp: 0, color: '#cd7f32' },
+  { name: 'Silver', icon: '🥈', minXp: 2500, color: '#c0c0c0' },
+  { name: 'Gold', icon: '🥇', minXp: 7500, color: '#fbbf24' },
+  { name: 'Diamond', icon: '💎', minXp: 20000, color: '#22d3ee' },
 ];
 
 /**

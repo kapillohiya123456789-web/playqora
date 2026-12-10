@@ -43,13 +43,15 @@ export interface Reward {
   stock: number | null;
 }
 
-/** A membership tier unlocked by earning XP (experience points). */
+/**
+ * A demo tier reached by earning XP (experience points). Only the name and icon
+ * are shown; a tier does not unlock any bonus, prize or benefit in the demo.
+ */
 export interface RewardTier {
   name: string;
   icon: string;
   /** XP needed to reach this tier. */
   minXp: number;
-  perks: string[];
   color: string;
 }
 

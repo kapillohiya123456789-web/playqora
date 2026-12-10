@@ -55,7 +55,7 @@
   @if (filteredGames().length > 0) {
     <div class="grid grid-4 results">
       @for (game of filteredGames(); track game.id) {
-        <app-game-card [game]="game" (play)="onPlay($event)" />
+        <app-game-card [game]="game" [titleLevel]="2" (play)="onPlay($event)" />
       }
     </div>
   } @else {

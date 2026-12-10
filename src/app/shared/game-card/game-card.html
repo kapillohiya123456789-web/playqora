@@ -10,7 +10,11 @@
 
   <div class="body">
     <div class="top">
-      <h3>{{ game().title }}</h3>
+      @if (titleLevel() === 2) {
+        <h2 class="title">{{ game().title }}</h2>
+      } @else {
+        <h3 class="title">{{ game().title }}</h3>
+      }
     </div>
     <span class="category">{{ game().category }}</span>
     <p class="desc">{{ game().description }}</p>

@@ -1,3 +1,4 @@
+import { RESPONSE_INIT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
@@ -50,5 +51,41 @@ describe('SurveyDetail', () => {
 
     expect(component.step()).toBe('questions');
     expect(TestBed.inject(SurveyService).isCompleted('s2')).toBe(false);
+  });
+
+  it('should leave the server response status alone for a known survey', () => {
+    const responseInit: ResponseInit = { status: 200 };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [SurveyDetail],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: 's1' })) } },
+        { provide: RESPONSE_INIT, useValue: responseInit },
+      ],
+    });
+
+    const component = TestBed.createComponent(SurveyDetail).componentInstance;
+
+    expect(component.survey()).toBeTruthy();
+    expect(responseInit.status).toBe(200);
+  });
+
+  it('should set the server response status to 404 for an unknown survey id', () => {
+    const responseInit: ResponseInit = { status: 200 };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [SurveyDetail],
+      providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: 'does-not-exist' })) } },
+        { provide: RESPONSE_INIT, useValue: responseInit },
+      ],
+    });
+
+    const component = TestBed.createComponent(SurveyDetail).componentInstance;
+
+    expect(component.survey()).toBeUndefined();
+    expect(responseInit.status).toBe(404);
   });
 });

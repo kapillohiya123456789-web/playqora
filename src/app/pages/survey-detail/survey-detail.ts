@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, RESPONSE_INIT, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -25,6 +25,16 @@ export class SurveyDetail {
 
   readonly survey = computed(() => this.surveyService.getById(this.id()));
   readonly alreadyCompleted = computed(() => this.surveyService.isCompleted(this.id()));
+
+  constructor() {
+    // When the page is rendered on the server (an id that was not prerendered),
+    // answer an unknown id with HTTP 404 instead of 200. In the browser and in
+    // unit tests RESPONSE_INIT is null, so nothing happens there.
+    const responseInit = inject(RESPONSE_INIT, { optional: true });
+    if (responseInit && !this.survey()) {
+      responseInit.status = 404;
+    }
+  }
 
   readonly step = signal<SurveyStep>('intro');
   readonly questionIndex = signal(0);

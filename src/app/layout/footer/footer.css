@@ -22,7 +22,8 @@
   max-width: 36ch;
 }
 
-h4 {
+/* Column headings: h2 so the outline continues from the page h1 (styled small on purpose). */
+h2 {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;

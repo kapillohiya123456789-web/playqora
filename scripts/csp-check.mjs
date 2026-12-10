@@ -8,7 +8,9 @@
  * This script recomputes those hashes from the built HTML and checks that
  *
  *   1. netlify.toml and src/app/app.routes.server.ts carry the identical policy,
- *   2. the policy's script-src lists exactly the hashes the built pages need.
+ *   2. the policy's script-src lists exactly the hashes the built pages need,
+ *   3. the other security headers (X-Frame-Options etc.) in netlify.toml have the
+ *      same values in SERVER_RENDERED_HEADERS, which the SSR function uses.
  *
  * It prints "CSP hashes OK" and exits 0, or prints the corrected header and
  * exits 1 so a stale policy stops the build instead of being deployed.
@@ -87,6 +89,21 @@ try {
   if (tomlPolicy !== routePolicy) {
     problems.push('the policy in netlify.toml differs from CSP_REPORT_ONLY in src/app/app.routes.server.ts');
   }
+
+  // The SSR function (404 page, unknown survey ids) does not get netlify.toml's
+  // static headers, so the same security headers are repeated in the server routes.
+  const SECURITY_HEADERS = ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy'];
+  const tomlText = readFileSync(NETLIFY_TOML, 'utf8');
+  const routesText = readFileSync(SERVER_ROUTES, 'utf8');
+  for (const name of SECURITY_HEADERS) {
+    const tomlValue = tomlText.match(new RegExp(`^\\s*${name}\\s*=\\s*"([^"]*)"`, 'm'))?.[1];
+    const routeValue = routesText.match(new RegExp(`'${name}':\\s*'([^']*)'`))?.[1];
+    if (tomlValue === undefined) problems.push(`${name} is missing from netlify.toml`);
+    if (routeValue === undefined) problems.push(`${name} is missing from SERVER_RENDERED_HEADERS in src/app/app.routes.server.ts`);
+    if (tomlValue !== undefined && routeValue !== undefined && tomlValue !== routeValue) {
+      problems.push(`${name} differs: netlify.toml has "${tomlValue}", app.routes.server.ts has "${routeValue}"`);
+    }
+  }
   const listed = scriptSrcHashes(tomlPolicy);
   const missing = [...needed.keys()].filter((h) => !listed.has(h));
   const stale = [...listed].filter((h) => !needed.has(h));
@@ -97,7 +114,7 @@ try {
   }
 
   if (problems.length === 0) {
-    console.log(`CSP hashes OK (${files.length} HTML files, ${scriptHashes.size} inline scripts, ${handlerHashes.size} inline handlers, policies identical)`);
+    console.log(`CSP hashes OK (${files.length} HTML files, ${scriptHashes.size} inline scripts, ${handlerHashes.size} inline handlers, policies identical, ${SECURITY_HEADERS.length} security headers identical)`);
     process.exit(0);
   }
 

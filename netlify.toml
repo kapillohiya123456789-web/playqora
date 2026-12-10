@@ -1,6 +1,16 @@
 # Netlify configuration for Playqora (Angular 21, SSR build with every route prerendered).
-# The build writes a static HTML file for each page into dist/playqora/browser,
-# so the site is served as static files on the free plan. No server functions needed.
+#
+# How the site is served:
+# - The build writes a static HTML file for each known page into dist/playqora/browser.
+#   Those files are served directly from Netlify's CDN and get the `[[headers]]` below.
+# - Netlify detects the Angular SSR build and, through the @netlify/angular-runtime
+#   build plugin (a devDependency), also deploys the Angular server as a Netlify
+#   function. Only addresses WITHOUT a prerendered file reach it: unknown pages
+#   (the 404 page) and survey ids that are not in the sample data. Those responses
+#   do NOT get the `[[headers]]` below; their headers come from
+#   SERVER_RENDERED_HEADERS in src/app/app.routes.server.ts, which must match.
+# - Function invocations count towards the Netlify free plan's monthly allowance.
+#   Normal browsing only hits static files, so this is expected to stay tiny.
 
 [build]
   command = "npm run build"
@@ -17,8 +27,9 @@
   status = 301
 
 # Real pages are served from their prerendered files (Netlify matches files first).
-# Any other address loads the client entry so the Angular router can handle it.
-# Unknown addresses show the "Page not found" page (see the "**" routes in
+# This fallback only applies when the SSR function is not deployed (for example a
+# plain static deploy); with the function present, unknown addresses are rendered
+# by it as the "Page not found" page with HTTP 404 (see the "**" routes in
 # app.routes.ts and app.routes.server.ts).
 [[redirects]]
   from = "/*"
