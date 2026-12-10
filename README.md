@@ -1,59 +1,63 @@
 # Playqora
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+**Play games, complete surveys and earn demo coins.** Playqora is a gaming and rewards web app built with Angular 21, server-side rendering and prerendering, deployed on Netlify.
 
-## Development server
+**Live demo:** https://playqora.netlify.app
 
-To start a local development server, run:
+> Playqora is a personal project in public demo preview. All games, surveys, coins, leaderboard entries and rewards are sample data. There are no real payouts.
 
-```bash
-ng serve
+## Features
+
+- **Home**: overview of games, surveys and how coins are earned
+- **Games**: sample games that award demo coins
+- **Surveys**: survey list and survey detail pages
+- **Redeem**: preview of how coins could be redeemed (the old `/rewards` address redirects here)
+- **Leaderboard** and **My Profile**: the player's coins and activity, saved in the browser on the same device
+- **About, Contact, Privacy Policy and Terms**
+- A proper **404 "Page not found"** page for unknown addresses
+
+## Tech stack
+
+| Area | Used in this project |
+|---|---|
+| Framework | Angular 21, standalone components, TypeScript |
+| Routing | Lazy-loaded routes (`loadComponent`), with a page title and meta description for each route |
+| Rendering | Angular SSR (`@angular/ssr`), every page prerendered, client hydration with event replay |
+| State | Angular signals in services (`player`, `game`, `demo-storage`), dependency injection with `inject()` |
+| Storage | `localStorage`, so demo data stays on the user's own device |
+| SEO | SEO service for titles and meta tags, plus `robots.txt` and `sitemap.xml` |
+| Security | Content Security Policy, with a script that checks the build (`npm run csp:check`) |
+| Testing | Vitest unit tests for storage, persistence, SEO and the app shell |
+| Deployment | Netlify (`netlify.toml`): Node 22 build, redirects and caching headers |
+
+## Project structure
+
+```
+src/app/
+  core/      services (player, game, survey, reward, redeem, notification, SEO, demo storage) and models
+  layout/    header and footer
+  pages/     home, games, surveys, survey-detail, redeem, leaderboard, profile, about, contact, privacy, terms, not-found
+  shared/    reusable components (game card, coin icon)
+public/      robots.txt and sitemap.xml
+scripts/     csp-check.mjs
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run locally
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
-ng generate component component-name
+npm install
+npm start            # development server at http://localhost:4200
+npm test             # unit tests (Vitest)
+npm run build        # production build with prerendering, followed by the CSP check
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Deployment
 
-```bash
-ng generate --help
-```
+Netlify builds with `npm run build` and publishes `dist/playqora/browser`. Every route is prerendered to static HTML, so the site runs on Netlify's free plan without server functions.
 
-## Building
+## Author
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Kapil Kumar**, Full Stack Developer (Angular + ASP.NET Core), Gurugram, India
+[LinkedIn](https://www.linkedin.com/in/kapil-kumar-7b464b346/)
